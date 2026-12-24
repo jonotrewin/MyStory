@@ -8,7 +8,7 @@ In English and Spanish. The first screen asks which. To share a link that opens 
 
 ## Privacy
 
-Stories and recordings stay in the browser on the person's own device. There is no account and no server. Two features can use the internet:
+Stories stay in the browser on the person's own device. There is no account and no server. Two features can use the internet:
 
 - Dictation uses the browser's own speech service, which may process speech online.
 - "Tidy up my words" sends that answer to Google only if someone switches on Gemini online in Settings and adds their own key.

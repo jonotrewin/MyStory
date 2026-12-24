@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <title>MyStory</title>
-<meta name="claude:search" content="MyStory is a guided life story and memoir app. A person answers eleven questions by voice or typing, then fills in the chapters and years of their life. Each chapter is a stretch of fine-line hills where flowers grow as the story is told. Minimal white or dark design with large text. Saves to a JSON file. Also: autobiography writer, oral history recorder.">
+<meta name="claude:search" content="MyStory is a guided life story and memoir app. A person answers twelve questions by voice or typing, then fills in the chapters and years of their life. Each chapter is a stretch of fine-line hills where flowers grow as the story is told. Minimal white or dark design with large text. Saves to a JSON file. Also: autobiography writer, oral history recorder.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Tell your life story, one question at a time. Free, private, and saved on your own device.">
 <meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0d0f17" media="(prefers-color-scheme:dark)">
@@ -107,7 +107,7 @@ details{width:100%;max-width:760px}summary{display:flex;align-items:center;list-
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .still .rise,.still .w{animation:none}
 @media(max-width:860px){.maker{display:block}.cover{zoom:.62;margin:0 auto 1.6rem}}
-@media(max-width:720px){.saved{left:auto;right:1.6rem;margin-top:5.2rem}.cards p{max-height:19vh}.hero .row{gap:0 .8rem}.top .wide{display:none}.menu{display:block}.years{display:block}.qh,.hero{text-align:left}.hero{align-items:stretch}.hero .main{width:100%}.hero .row{justify-content:space-between;margin-top:.2rem}.hero .line{border:0;padding:0 .3rem;min-height:48px;font-size:1rem;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}.chips{justify-content:flex-start}.mic{width:7.4rem;height:7.4rem}}
+@media(max-width:720px){.saved{left:auto;right:1.6rem;margin-top:5.2rem}.cards p{max-height:15vh}.hero .row{gap:0 .8rem}.top .wide{display:none}.menu{display:block}.years{display:block}.qh,.hero{text-align:left}.hero{align-items:stretch}.hero .main{width:100%}.hero .row{justify-content:space-between;margin-top:.2rem}.hero .line{border:0;padding:0 .3rem;min-height:48px;font-size:1rem;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}.chips{justify-content:flex-start}.mic{width:7.4rem;height:7.4rem}}
 @media(max-width:720px) and (max-height:700px){.hero{gap:.45rem;padding-block:.2rem}h1{font-size:1.8rem}.top{padding-block:.3rem 0}.main{min-height:3.1rem}.mic{width:6.4rem;height:6.4rem}.pager{padding-block:0}.tile span{padding:.3rem}.ans textarea{height:6.4rem}}
 @media(max-height:560px){.qland{display:none}}.typing .qland{height:clamp(0px,calc(100vh - 640px),130px)}
 @media(max-height:600px){.typing .qland{display:none}}
@@ -115,6 +115,29 @@ details{width:100%;max-width:760px}summary{display:flex;align-items:center;list-
 @media(max-height:760px){.big button{min-height:max(48px,calc((100dvh - 5.6rem)/11.2));font-size:1.45rem}}
 .tongue{width:min(100%,340px)!important;font-size:1.35rem}
 .pager .row{flex-wrap:nowrap;gap:.4rem}.pager button{white-space:nowrap;padding:0}
+.pill{border:1px solid var(--edge)!important;border-radius:99px;padding:0 .9rem!important;min-height:48px;white-space:nowrap}
+.guide{display:flex;align-items:flex-end;justify-content:center;gap:.9rem;width:100%;max-width:820px;margin:0 auto -1.3rem;position:relative;z-index:2;pointer-events:none}
+.guide p{border:1px solid var(--edge);border-radius:18px 18px 18px 4px;padding:.65rem 1rem;background:var(--bg);margin-bottom:2.3rem;max-width:30rem;line-height:1.35}
+.guide.plain{margin-bottom:0}.guide.plain p{border:0;margin-bottom:.3rem;text-align:center;color:var(--soft)}
+.bear{flex:none;overflow:visible;--c:var(--ink)}.bear path{stroke-width:1.5;stroke-linejoin:round;transition:none}.bear .f{fill:var(--bg)}.bear .ink{fill:var(--ink)}.bear .lf{stroke:var(--acc);fill:color-mix(in srgb,var(--acc) 14%,var(--bg))}
+.bear .head{transform-origin:46px 74px;transition:transform .5s}.bear .leaf{transform-origin:47px 20px;animation:sway 5s ease-in-out infinite}.bear .eyes{transform-origin:46px 45px;animation:blink 5.5s infinite}
+.bear .arm{transition:transform .5s cubic-bezier(.2,.7,.2,1)}.bear .al{transform-origin:30px 76px}.bear .ear{transform-origin:24px 30px;transition:transform .5s}
+.listen .head{animation:nod 2.6s ease-in-out infinite}.listen .al{transform:rotate(128deg) scale(1.12)}.listen .ear{transform:scale(1.18)}.listen p{border-color:var(--acc)}
+.ask .head{transform:rotate(9deg)}.happy .head{animation:nod .7s ease-in-out 2}
+@keyframes nod{0%,100%{transform:rotate(-7deg)}50%{transform:rotate(-7deg) translateY(3px)}}@keyframes sway{0%,100%{transform:rotate(-4deg)}50%{transform:rotate(6deg)}}@keyframes blink{0%,95%,100%{transform:scaleY(1)}97%{transform:scaleY(.1)}}
+.mic.on{width:min(100%,420px);height:7.6rem;border-radius:22px;font-size:1.9rem;border:0}.mic.on::before,.mic.on::after{border-radius:22px;animation-name:ring2}@keyframes ring2{from{transform:none;opacity:.7}to{transform:scale(1.06,1.22);opacity:0}}
+.two{display:flex;flex-wrap:wrap;gap:.7rem;justify-content:center;width:100%}.two button{flex:1 1 200px;max-width:320px;min-height:3.9rem;padding:0 1rem}
+.ans textarea.empty{height:3.6rem;max-width:520px;text-align:center}.ans textarea.empty:focus{height:6.4rem;text-align:left}.acts{justify-content:center}
+.live{border-color:var(--acc)!important;color:var(--acc)!important}
+.foot{padding-block:.6rem max(1.5rem,env(safe-area-inset-bottom))}.foot button{min-height:56px;padding:0 .8rem}.foot .go{background:var(--acc);color:var(--on);border-radius:12px;padding:0 1.6rem}.foot .go:hover{color:var(--on)}
+@media(max-width:720px) and (max-height:700px){.qh{padding-block:.4rem;gap:.3rem}.foot{padding-block:.4rem .9rem}.foot button{min-height:52px}.bear{width:70px;height:79px}.guide{gap:.5rem;margin-bottom:-.9rem}.guide p{margin-bottom:1.3rem;padding:.45rem .8rem;font-size:.95rem}.mic.on{height:6.4rem}.recording textarea{height:4.6rem}}
+@media(max-height:520px){.guide{display:none}}
+.qtop{min-height:3.4rem;flex-wrap:nowrap;gap:.8rem}.qtop>.soft:first-child{flex:1 1 0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.qtop button{flex:none}
+@media(max-width:720px){.far{display:none}}
+.foot .row{flex-wrap:nowrap;gap:.3rem}.foot button{white-space:nowrap}body:has(.foot) #toast{bottom:6rem}
+@media(max-width:420px){.foot button{padding:0 .35rem}.foot .go{padding:0 1.2rem}}
+.bear .cup{opacity:0;transition:opacity .3s}.listen .cup{opacity:1}.listen .al{opacity:0;transform:none}
+.ans:has(#ans.empty:not(:placeholder-shown)) .mic{width:auto;height:auto;min-height:48px;padding:0 1.6rem;border-radius:12px;font-size:1rem}.ans textarea.empty:not(:placeholder-shown){height:6.4rem;text-align:left;max-width:760px}
 </style>
 </head>
 <body>
@@ -532,9 +555,10 @@ const LANG='en';
 const PR=[['What is the first thing you remember from this time?', 'Who was around you in those days?', 'What did an ordinary day look like?', 'Which moment from this time should your family hear about?', 'Where were you living, and what was it like?', 'What made you laugh in those years?', 'What was hard about that time?', 'What were you hoping for back then?', 'How did this time come to an end?', 'What else happened in those years?'], ['¿Qué es lo primero que recuerdas de esta época?', '¿Quiénes te rodeaban en aquellos días?', '¿Cómo era un día cualquiera?', '¿Qué momento de esta época debería conocer tu familia?', '¿Dónde vivías y cómo era aquel lugar?', '¿Qué te hacía reír en aquellos años?', '¿Qué fue lo difícil de aquella época?', '¿Qué esperabas de la vida entonces?', '¿Cómo terminó esta época?', '¿Qué más pasó en aquellos años?']],ownPrompt=e=>{const i=Math.max(PR[0].indexOf(e.prompt),PR[1].indexOf(e.prompt));if(i>=0)e.prompt=PR[LANG==='es'?1:0][i];return e};
 /* ---------- questions ---------- */
 const QS=[
- {id:'q1',q:'If your life were a book, what would its chapters be called?',label:'Chapters'},
+ {id:'q0',q:'Where did you grow up?',label:'Where I grew up'},
  {id:'q2',q:'What is your happiest early memory?',label:'Happiest early memory',dated:1},
  {id:'q3',q:'Who shaped you most when you were young?',label:'Who shaped me'},
+ {id:'q1',q:'What have been the main chapters of your life?',label:'Chapters'},
  {id:'q4',q:'What moment are you proudest of?',label:'Proudest moment',dated:1},
  {id:'q5',q:'When did your life change direction?',label:'When life changed direction',dated:1},
  {id:'q6',q:'What was one of the hardest times, and what got you through it?',label:'A hard time',dated:1,tender:1},
@@ -550,7 +574,7 @@ const STEPS=[
  {k:'before',n:'Before',q:'What in your life led up to this?'},
  {k:'now',n:'Now',q:'How do you see it today?'}];
 const LINE=[
- {id:'moments',t:'Moments',qs:['q2',
+ {id:'moments',t:'Moments',qs:['q0','q2',
   {id:'l1',q:'What was one of the happiest moments of your life?',label:'One of my happiest moments',dated:1},'q4','q5',
   {id:'l2',q:'Which childhood memory still hurts a little?',label:'A hard childhood memory',dated:1,tender:1},
   {id:'l3',q:'Which moment from your adult life can you still see clearly?',label:'A moment I still see clearly',dated:1},
@@ -587,10 +611,10 @@ const io=async(store,mode,fn)=>{const db=await openDB();return new Promise((ok,n
 const put=async(s,k,v)=>{mem[s].set(k,v);try{await io(s,'readwrite',o=>o.put(v,k))}catch{if(durable){durable=false;toast('This browser is not keeping your story. Please save a file before you close the page.')}}};
 const get=async(s,k)=>{if(mem[s].has(k))return mem[s].get(k);try{return await io(s,'readonly',o=>o.get(k))}catch{return undefined}};
 
-const blank=()=>({person:{name:'',birth:null},chapters:[],events:[],interview:{i:0,done:false},trash:[]});
+const blank=()=>({person:{name:'',birth:null},chapters:[],events:[],interview:{i:0,done:false,v:2},trash:[]});
 const answer=()=>({text:'',original:null,audio:[]});
 const newEvent=o=>({id:uid(),q:null,prompt:null,title:'',chapterId:null,year:null,yearEnd:null,when:'',private:false,a:Object.fromEntries(STEPS.map(s=>[s.k,answer()])),created:new Date().toISOString(),updated:new Date().toISOString(),...o});
-let S=blank(),route={v:'welcome'},cfg={size:'n',mode:'',read:true,spell:true,words:[],dirty:false,rate:.95,keep:true,us:false,key:'',model:'gemini-3.5-flash-lite'};
+let S=blank(),route={v:'welcome'},cfg={size:'n',mode:'',free:false,bear:true,read:true,spell:true,words:[],dirty:false,rate:.95,us:false,key:'',model:'gemini-3.5-flash-lite'};
 let pending=null,compare=null,editing=false,rec=null,undoFn=null,saveT=0;
 const hasText=e=>STEPS.some(s=>e.a[s.k].text.trim()||e.a[s.k].audio.length);
 const isEmpty=e=>!hasText(e)&&!e.title.trim();
@@ -611,8 +635,9 @@ const touch=e=>{e.updated=new Date().toISOString();soon()};
 
 function toast(msg,undo,word='Undo'){undoFn=undo||null;$('#toast').innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-a="undo">'+word+'</button>':''}<button data-a="hush">Close</button>`;$('#toast').hidden=false}
 let speaking=false;
-const voiceState=on=>{speaking=on;const b=$('#reader');if(b)b.textContent=on?'Stop reading':'Read it again'};
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);u.lang='en-GB';u.rate=+cfg.rate;speak.u=u;u.onstart=()=>{if(speak.u===u)voiceState(true)};u.onend=u.onerror=()=>{if(speak.u===u)voiceState(false)};speechSynthesis.speak(u)}catch{toast('Reading aloud is not available in this browser.')}}
+const voiceState=on=>{speaking=on;const b=$('#reader');if(b)b.textContent=on?'Stop reading':'Read again'};
+function speak(t,done){try{speechSynthesis.cancel();const ps=t.split(/(?<=[,.;:?!])\s+/).filter(Boolean);ps.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);u.lang='en-GB';u.rate=+cfg.rate;if(!i)u.onstart=()=>{if(speak.u===ps)voiceState(true)};if(i===ps.length-1)u.onend=()=>{if(speak.u===ps)voiceState(false);done?.()};u.onerror=u.onend||null;speechSynthesis.speak(u)});speak.u=ps}catch{done?.();toast('Reading aloud is not available in this browser.')}}
+const say=t=>cfg.read?new Promise(r=>{setTimeout(r,wordsIn(t)*650+2500);speak(t,r)}):nap(500);
 const hush=()=>{speak.u=null;if(speaking)voiceState(false);try{speechSynthesis.cancel()}catch{}};
 
 /* ---------- tidy up: Gemini API (US) > Gemini Nano > simple rules ---------- */
@@ -641,63 +666,109 @@ async function tidy(t){
 const perms=framed&&self.claude?.use?self.claude.use('permissions').catch(()=>null):null;
 const SR=self.SpeechRecognition||self.webkitSpeechRecognition;
 const join=(a,b)=>a&&b?a.replace(/\s+$/,'')+' '+b.trim():a||b.trim();
-function heard(results){const f=[];let live='';for(const r of results){const t=r[0].transcript.trim();if(!t)continue;if(r.isFinal){if(f.length&&t.toLowerCase().startsWith(f.at(-1).toLowerCase()))f[f.length-1]=t;else f.push(t)}else live=join(live,t)}return[f.join(' '),live]}
+function heard(results){const f=[];let live='';for(const r of results){const t=r[0].transcript.trim();if(!t)continue;if(r.isFinal){if(f.length&&t.toLowerCase().startsWith(f.at(-1).toLowerCase()))f[f.length-1]=t;else f.push(t)}else live=join(live,t)}return[f.join(' '),live,f]}
 /* says what actually went wrong, and always offers the phone keyboard's own microphone */
 function micHelp(why,year){
  const phone=matchMedia('(pointer:coarse)').matches,key=year?' You can type the year instead.':phone?' For now, tap the box and use the microphone key on your keyboard.':' You can type instead.';
  toast((why==='NotFoundError'||why==='audio-capture'?'No microphone could be reached. Another app may be using it.'
   :why==='network'?'Turning speech into words needs the internet, and it could not be reached.'
-  :why==='service-not-allowed'||why==='language-not-supported'?'This browser cannot turn speech into words. Chrome usually can.'
+  :why==='language-not-supported'?'This phone or browser cannot turn speech into words in this language.'
+  :why==='service-not-allowed'?'This browser cannot turn speech into words. Chrome usually can.'
   :framed?'The microphone is blocked on this page. If you are inside the Claude app, open the page in your phone’s browser and tap Allow.'
   :location.protocol!=='https:'&&!/^(localhost|127\.)/.test(location.hostname)?'Your browser blocks the microphone for a file opened from the device. MyStory needs a web address for this.'
   :'The microphone is switched off for this site. Tap the icon beside the web address, open Permissions, and turn on Microphone.')+key)}
-/* Phones give the microphone to one listener at a time: record and transcribe together, and the transcriber hears silence.
-   So a phone either writes down words (the default) or records the voice. A computer does both at once. */
-const oneMic=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* Words that end or continue a turn. "stop" only counts when it is said on its own, after a pause, so a story can contain it. */
+const CUE=LANG==='es'?{
+ stop:/^(?:para|párate|stop|ya|ya está|listo|fin|(?:ya )?he terminado|(?:ya )?terminé|eso es todo|nada más|(?:creo que )?(?:algo|esto) (?:va|está) mal|(?:esto )?no funciona)$/u,
+ lost:/(?<!\p{L})(?:(?:cómo|como) (?:se |lo )?(?:apago|apaga|paro|para|detengo|quito|quita) (?:esto|eso|la grabación|el micrófono)|sigue (?:grabando|escuchando))(?!\p{L})/u,
+ yes:/^(?:sí|si|ya|claro|vale|listo|siguiente|(?:sí |ya )*he terminado|(?:sí )?ya está|(?:sí )?eso es todo)$/u,no:/^(?:no|todavía no|aún no|no todavía|espera|un momento|sigo)$/u,
+ trail:/(?<!\p{L})(?:eh+|em+|mmm*|y|pero|porque|que|entonces|pues|o|con|de|la|el|un|una)$/u,
+ name:/^(?:hola,? )?(?:me llamo|mi nombre es|soy|yo soy)\s+/iu,
+ kin:[[/(?<!\p{L})(?:madre|mamá)(?!\p{L})/iu,'Cuéntame más de tu madre.'],[/(?<!\p{L})(?:padre|papá)(?!\p{L})/iu,'Cuéntame más de tu padre.'],[/(?<!\p{L})abuel[oa]s?(?!\p{L})/iu,'¿Cómo era esa persona?'],[/(?<!\p{L})herman[oa]s?(?!\p{L})/iu,'¿Cómo os llevabais?'],[/(?<!\p{L})(?:colegio|escuela|instituto)(?!\p{L})/iu,'¿Cómo era aquel colegio?'],[/(?<!\p{L})(?:trabajo|trabajaba|trabajé|fábrica|oficina)(?!\p{L})/iu,'¿Cómo era un día de trabajo?']]
+}:{
+ stop:/^(?:(?:please )?stop(?: (?:it|now|listening|recording|please))?|(?:ok |okay )?(?:i'm |i am |i've |i have )?(?:done|finished)|that's (?:it|all)|the end|(?:i think )?something's wrong|(?:this|it) (?:isn't|is not) working)$/,
+ lost:/\b(?:how (?:do|can) (?:i|you) (?:stop|turn off|switch off) (?:this|it)|how (?:do|can) (?:i|you) (?:turn|switch) (?:this|it) off|(?:it's|it is|is it|why is it) still (?:recording|listening))\b/,
+ yes:/^(?:yes|yeah|yep|yes please|ok|okay|next|(?:yes )?(?:i'm |i am |i have |i've )?(?:done|finished)|(?:yes )?that's (?:it|all))$/,no:/^(?:no|not yet|no not yet|wait|hold on|keep going)$/,
+ trail:/\b(?:um+|uh+|er+|erm|and|but|so|because|then|or|with|the|a|my|to|of|was)$/,
+ name:/^(?:(?:hello|hi),? )?(?:my name is|my name's|i'm|i’m|i am|it's|it’s)\s+/i,
+ kin:[[/\b(?:mother|mum|mom|mam)\b/i,'Tell me more about your mother.'],[/\b(?:father|dad)\b/i,'Tell me more about your father.'],[/\b(?:grandmother|grandfather|gran|grandma|grandad|grandpa|nan)\b/i,'What were they like?'],[/\b(?:brother|sister)s?\b/i,'How did you get on together?'],[/\bschool\b/i,'What was that school like?'],[/\b(?:job|work|worked|factory|office)\b/i,'What was a working day like?']]};
+const flat=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?¿¡;:…]/g,' '),bareSay=t=>flat(t).trim().replace(/\s+/g,' ');
+/* where in the last thing said a request to stop begins, or -1 */
+const cueAt=t=>{if(CUE.stop.test(bareSay(t)))return 0;const m=flat(t).match(CUE.lost);return m?m.index:-1};
+const TONGUES=[...new Set(LANG==='es'?[SPAIN,'es-ES','es-US','es-MX']:[/^en-/.test(navigator.language)?navigator.language:'en-GB','en-GB','en-US'])];
+let tongue=0,turn=0,asked=false,tip=null,lastSR=null;const pushes=new Map(),nap=ms=>new Promise(r=>setTimeout(r,ms));
+const said=R=>[...R.past,...R.fin,R.live].filter(Boolean).join(' ');
+const paint=R=>{R.a.text=R.last=join(R.base,said(R));const b=$('#ans');if(b){b.value=R.a.text;b.scrollTop=b.scrollHeight}growMeadow(R.a.text);touch(R.e)};
 function listen(R){
- if(!SR){R.msg='This browser can record you, but cannot write down the words. You can type them later.';return}
- const go=()=>{const s=R.sr=new SR();s.lang=/^en/.test(navigator.language)?navigator.language:'en-GB';s.continuous=true;s.interimResults=true;let fin='',live='',err='';const t=Date.now();
-  s.onresult=e=>{[fin,live]=heard(e.results);if(fin||live){R.got=true;R.quick=0;if(R.msg){R.msg='';R.status()}}R.show(join(R.done,fin),live)};
-  s.onerror=e=>{err=e.error;if(['no-speech','aborted'].includes(err))return;R.dead=true;R.why=err;R.msg='Your voice is being recorded, but the words could not be written down here.';R.status()};
-  s.onend=()=>{R.done=join(R.done,join(fin,live));fin=live='';R.show(R.done,'');R.sr=null;
-   if(!R.on){R.ended?.();return}
-   if(!R.dead){R.quick=Date.now()-t<600?R.quick+1:0;if(R.quick>5){R.dead=true;R.why='network'}else{R.again=setTimeout(()=>{if(R.on)go()},R.quick*200);return}}
-   if(!R.m)failWords(R)};
-  try{s.start()}catch{R.dead=true;R.sr=null;if(!R.m)failWords(R)}};
- R.quick=0;go();
- R.hint=setTimeout(()=>{if(R.on&&!R.got&&!R.dead){R.msg=R.m?'No words heard yet, but your voice is being recorded.':'No words heard yet. Try speaking a little closer to the phone.';R.status()}},8000)}
-async function failWords(R){const got=R.got;await stopRec(true);typing=true;render(true);if(got)toast('Listening stopped, but your words so far are saved.');else micHelp(R.why)}
-let asked=false;
-async function startRec(voiceOnly){
- const c=current();if(!c||rec)return;hush();
- const words=!!SR&&!voiceOnly,voice=voiceOnly||!SR||!oneMic;let stream=null;
- if(perms&&!asked){asked=true;const x=await Promise.race([perms,new Promise(r=>setTimeout(r,1500,null))]);try{await x?.request(['microphone','speech'])}catch{}}
- if(voice)try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(x){typing=true;render(true);micHelp(x?.name);return}
- const a=c.e.a[c.k],base=a.text,R=rec={on:true,done:'',dead:false,msg:'',why:'',got:false,t0:Date.now(),stream,e:c.e,a,clip:null,words};
- R.show=(f,l)=>{a.text=join(base,f);const b=$('#ans');if(b){b.value=join(a.text,l);b.scrollTop=b.scrollHeight}growMeadow(join(a.text,l));touch(c.e)};
- R.status=()=>{const x=$('#recmsg');if(x)x.textContent=R.msg};
- if(stream&&(cfg.keep||voiceOnly)&&self.MediaRecorder)try{
-  const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t));
-  const m=R.m=new MediaRecorder(stream,{...(type&&{mimeType:type}),audioBitsPerSecond:32000}),parts=[];const clip={id:uid(),secs:0};
-  m.ondataavailable=e=>{if(!e.data.size)return;parts.push(e.data);clip.secs=Math.round((Date.now()-R.t0)/1000);if(!R.clip){R.clip=clip;a.audio.push(clip);touch(c.e)}R.put=put('audio',clip.id,new Blob(parts,{type:m.mimeType||'audio/webm'}))};
-  m.start(3000)}catch{R.m=null}
- render(true);if(words)listen(R);R.status();
- R.tick=setInterval(()=>{const x=$('#rectime'),s=Math.floor((Date.now()-R.t0)/1000);if(x)x.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},500)}
-async function stopRec(quiet){
- const R=rec;if(!R||!R.on)return;R.on=false;clearInterval(R.tick);clearTimeout(R.hint);clearTimeout(R.again);
- const waits=[];
- if(R.m&&R.m.state!=='inactive')waits.push(new Promise(ok=>{R.m.onstop=ok;R.m.stop()}));
- if(R.sr)waits.push(new Promise(ok=>{R.ended=ok;setTimeout(ok,2500);try{R.sr.stop()}catch{ok()}}));
- await Promise.all(waits);await R.put;R.stream?.getTracks().forEach(t=>t.stop());rec=null;
- if(R.words)R.a.original=null;touch(R.e);await save();if(quiet)return;
- if(R.words&&!R.got)toast(R.clip?'Your recording is saved. The words could not be written down, so you can type them if you like.':'I did not catch any words. Please try again, or type instead.');
- else if(!R.words)toast(R.clip?'Your recording is saved.':'Nothing was recorded. Please try again.')}
+ const s=R.sr=lastSR=new SR(),t0=Date.now();s.lang=TONGUES[tongue];s.continuous=true;s.interimResults=true;
+ s.onresult=e=>{
+  const[,live,fin]=heard(e.results);
+  /* the last words can arrive just after Stop: keep them, unless the person has already changed something */
+  if(!R.on){if(R.sr===s&&!R.sealed&&Date.now()-R.off<2500&&R.a.text===R.last){R.fin=fin;R.live=live;const b=$('#ans');R.a.text=R.last=join(R.base,said(R));if(b&&current()?.e===R.e&&current().k===R.k)b.value=R.a.text;touch(R.e);guide()}return}
+  if(R.sr!==s||R.hold)return;R.fin=fin;R.live=live;const now=said(R);if(!now||now===R.prev)return;R.prev=now;R.got=true;R.quick=0;R.msg='';paint(R);heed(R)};
+ s.onerror=e=>{if(R.sr!==s||['no-speech','aborted'].includes(e.error))return;
+  if(e.error==='language-not-supported'&&tongue<TONGUES.length-1){tongue++;return}
+  R.why=e.error};
+ s.onend=()=>{if(R.sr!==s||!R.on||R.hold)return;R.past=[said(R)].filter(Boolean);R.fin=[];R.live='';
+  if(R.why)return failed(R);R.quick=Date.now()-t0<600?R.quick+1:0;if(R.quick>6){R.why='network';return failed(R)}
+  R.again=setTimeout(()=>{if(R.on&&!R.hold)listen(R)},R.quick*200)};
+ try{s.start()}catch{R.why='service-not-allowed';failed(R)}}
+function failed(R){const got=R.got,auto=R.auto,why=R.why;finish(true);typing=true;render(true);if(got)toast('Listening stopped, but your words so far are saved.');else if(auto)cfg.free=false,saveCfg(),guide();else micHelp(why)}
+/* after every new word: was that "stop", an answer to "have you finished?", or more story? */
+function heed(R){
+ clearTimeout(R.cut);clearTimeout(R.quiet);const last=R.live||R.fin.at(-1)||'',b=bareSay(last),i=cueAt(last);
+ const fresh=R.asking&&said(R)!==R.asking;
+ if(fresh&&CUE.yes.test(b))R.cut=setTimeout(()=>{drop(R);finish()},900);
+ else if(fresh&&CUE.no.test(b))R.cut=setTimeout(()=>{drop(R);const t=said(R);try{R.sr.abort()}catch{}R.past=[t].filter(Boolean);R.fin=[];R.live='';R.prev=t;R.sr=null;R.sealed=false;R.asking='';paint(R);listen(R);render(true);wait(R)},900);
+ else if(i>=0)R.cut=setTimeout(()=>{const full=R.a.text,cut=last.slice(i).trim(),keep=last.slice(0,i).trim();drop(R,keep);R.sealed=true;const a=R.a,e=R.e,k=R.k;finish();toast(`I stopped, and left out “${cut}”.`,()=>{a.text=full;touch(e);if(current()?.e===e&&current().k===k)render(true)},'Put it back')},i?700:1200);
+ else if(fresh){R.asking='';render(true)}
+ wait(R)}
+const drop=(R,keep='')=>{if(R.live)R.live=keep;else{R.fin=R.fin.slice(0,-1);if(keep)R.fin.push(keep)}paint(R);R.sealed=true};
+function wait(R){clearTimeout(R.quiet);R.quiet=setTimeout(()=>{if(!R.on)return;if(!R.got){finish();return}if(R.asking)return finish();askDone(R)},!R.got?20000:R.asking?10000:CUE.trail.test(bareSay(R.live||R.fin.at(-1)||''))?9000:5000)}
+async function askDone(R){
+ R.asking=said(R)||' ';render(true);
+ if(cfg.free&&cfg.read){R.hold=true;R.past=[said(R)].filter(Boolean);R.fin=[];R.live='';const s=R.sr;R.sr=null;try{s?.abort()}catch{}await say('Have you finished?');R.hold=false;if(!R.on)return;R.asking=R.prev=said(R)||' ';listen(R)}
+ wait(R)}
+async function startRec(o={}){
+ const c=current();if(!c||rec||!SR)return;hush();turn++;tip=null;
+ if(perms&&!asked){asked=true;const x=await Promise.race([perms,nap(1500)]);try{await x?.request(['microphone','speech'])}catch{}}
+ if(rec||current()?.e!==c.e)return;
+ try{lastSR?.abort()}catch{}
+ const a=c.e.a[c.k],old=a.text;if(o.fresh)a.text='';
+ const R=rec={on:true,e:c.e,k:c.k,a,base:a.text,old:o.fresh?old:'',past:[],fin:[],live:'',prev:'',asking:'',msg:'',why:'',got:false,quick:0,auto:!!o.auto,last:a.text};
+ render(true);listen(R);wait(R);
+ R.hint=setTimeout(()=>{if(R.on&&!R.got){R.msg='I can’t hear any words yet. Try holding the phone a little closer.';guide()}},8000)}
+/* Stop is immediate: the words are already saved, and tidying up after the microphone happens behind the scenes */
+function finish(quiet){
+ const R=rec;if(!R)return;R.on=false;R.off=Date.now();for(const t of['cut','quiet','hint','again'])clearTimeout(R[t]);rec=null;if(R.hold)hush();try{R.sr?.stop()}catch{}
+ if(R.got)R.a.original=null;else if(R.old)R.a.text=R.old;touch(R.e);save();if(quiet)return;
+ if(!R.got)tip={e:R.e,k:R.k,t:'Sorry, I didn’t catch any words. Tap Talk to try once more, or type in the box.'};
+ if(R.got&&R.e===tryE&&R.a.text.trim())return go({v:'try',said:true});
+ render(true);$('#ans')?.scrollTo(0,1e6);
+ if(R.got&&R.old)toast('That replaced your earlier answer.',()=>{R.a.text=R.old;touch(R.e);if(current()?.e===R.e)render(true)},'Bring it back');
+ if(cfg.free&&R.got&&R.e!==tryE)carryOn(R)}
+/* hands-free: one follow-up if the answer was short, then on to the next question */
+async function carryOn(R){
+ const t=++turn,f=follow(R.e,R.k);await nap(500);if(t!==turn)return;
+ if(f){await say(f);if(t!==turn)return;pushes.set(R.e.id+R.k,(pushes.get(R.e.id+R.k)||0)+1);return startRec({auto:true})}
+ tip={e:R.e,k:R.k,t:'Shall we go on? Say “yes”, or tap Next.'};guide();await say('Shall we go on?');if(t!==turn)return;
+ const h=bareSay(await ear(7000));if(t!==turn)return;
+ if(CUE.yes.test(h))$('#next')?.click();else{tip=null;guide()}}
+const ear=ms=>new Promise(ok=>{let s,h='';const end=()=>{clearTimeout(k);ok(h)},k=setTimeout(()=>{try{s.abort()}catch{}end()},ms);try{lastSR?.abort();s=lastSR=new SR();s.lang=TONGUES[tongue];s.onresult=e=>{h=e.results[0][0].transcript};s.onend=end;s.onerror=()=>{};s.start()}catch{end()}});
+async function autoListen(q){const t=++turn;await say(q);await nap(300);if(t===turn&&!rec&&current()&&!current().e.a[current().k].text.trim())startRec({auto:true})}
+/* a short answer gets one gentle question back, two at most, and never on a tender subject */
+function follow(e,k){
+ const t=e.a[k].text.trim(),n=wordsIn(t),p=pushes.get(e.id+k)||0,q=ALLQ.find(q=>q.id===e.q);if(!n||n>=(p?12:15)||p>1||e===tryE||rec)return'';
+ if(q?.tender)return p?'':'Would you like to say any more?';if(!p)for(const[x,y]of CUE.kin)if(x.test(t))return y;
+ return p?'What do you remember most about it?':'Tell me a little more about that.'}
+let saying=null;
 function sayInto(input,btn){
+ if(saying){saying.stop();return}
  if(!SR){toast('This browser cannot write down speech. Please type instead.');return}
- hush();const s=new SR();s.lang='en-GB';const was=btn.textContent;btn.textContent='Listening…';
- s.onresult=e=>{input.value=e.results[0][0].transcript.replace(/[.]$/,'');input.focus()};
- s.onerror=e=>{if(e.error==='no-speech')toast('I did not hear anything. Please try again.');else if(e.error!=='aborted')micHelp(e.error,!(input instanceof HTMLElement))};
- s.onend=()=>{btn.textContent=was};try{s.start()}catch{s.onend()}}
+ hush();try{lastSR?.abort()}catch{}const s=saying=lastSR=new SR(),was=btn.textContent;s.lang=TONGUES[tongue];btn.textContent='Stop';btn.classList.add('live');let ok=false;
+ s.onresult=e=>{ok=true;input.value=e.results[0][0].transcript.replace(/[.]$/,'');input.focus()};
+ s.onerror=e=>{if(e.error==='language-not-supported'&&tongue<TONGUES.length-1){tongue++;toast('Please tap Talk once more.')}else if(e.error==='no-speech')toast('Sorry, I didn’t hear anything. Tap Talk to try once more.');else if(e.error!=='aborted')micHelp(e.error,!(input instanceof HTMLElement))};
+ s.onend=()=>{saying=null;btn.textContent=was;btn.classList.remove('live')};try{s.start()}catch{s.onend()}}
 
 /* ---------- save and load files ---------- */
 const dl=self.claude?.use?self.claude.use('downloads').catch(()=>null):null;
@@ -709,13 +780,15 @@ async function buildFile(audio,priv){
  const clean=events.map(e=>audio?e:{...e,a:Object.fromEntries(STEPS.map(s=>[s.k,{...e.a[s.k],audio:[]}]))});
  return{missing,json:JSON.stringify({app:'MyStory',version:1,savedAt:new Date().toISOString(),person:S.person,chapters:S.chapters,events:clean,interview:S.interview,audio:out},null,1)}}
 async function download(){
- const audio=$('#x-audio').checked,priv=$('#x-private').checked;toast('Preparing your file…');
+ const audio=!!$('#x-audio')?.checked,priv=$('#x-private').checked;toast('Preparing your file…');
  const{json,missing}=await buildFile(audio,priv),d=new Date(),filename=`MyStory-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,data=new Blob([json],{type:'application/json'});
  try{
   if(framed&&dl){const x=await Promise.race([dl,new Promise(r=>setTimeout(r,8000,null))]);if(!x)throw Error('none');await x.save({filename,data})}
   else{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
   cfg.dirty=false;saveCfg();toast('Your file is ready: '+filename+(missing?'. '+plural(missing,'recording')+' could not be found.':''))}
  catch{toast('The file was not saved. Please try again.')}}
+/* the questions were reordered: find the same place in stories saved before that */
+const inOrder=v=>{let i=v.i||0;if(v.v!==2)i=i?QS.findIndex(q=>q.id==='q'+(i+1)):0;return{i:Math.min(Math.max(i,0),QS.length-1),done:!!v.done,v:2}};
 const str=(x,n=200000)=>typeof x==='string'?x.slice(0,n):'',yr=x=>Number.isInteger(x)&&x>=1800&&x<=2200?x:null,okId=x=>typeof x==='string'&&/^[\w-]{1,64}$/.test(x);
 function readFile(j){
  if(!j||j.app!=='MyStory'||!Array.isArray(j.events)||!Array.isArray(j.chapters))throw Error('This is not a MyStory file.');
@@ -726,7 +799,7 @@ function readFile(j){
  const blobs=new Map();for(const x of Array.isArray(j.audio)?j.audio:[])if(okId(x?.id)&&/^audio\/[\w.+-]+(;[\w=.," -]*)?$/.test(x.type))try{blobs.set(x.id,new Blob([Uint8Array.from(atob(x.data),c=>c.charCodeAt(0))],{type:x.type}))}catch{}
  T.events=j.events.filter(e=>e&&typeof e==='object').map(e=>ownPrompt({id:okId(e.id)?e.id:uid(),q:ALLQ.some(q=>q.id===e.q)?e.q:null,prompt:str(e.prompt,300)||null,title:str(e.title,200),chapterId:ids[e.chapterId]||null,year:yr(e.year),yearEnd:yr(e.yearEnd),when:str(e.when,120),private:e.private===true,created:str(e.created,40)||new Date().toISOString(),updated:str(e.updated,40)||new Date().toISOString(),
   a:Object.fromEntries(STEPS.map(s=>{const a=e.a?.[s.k]||{};return[s.k,{text:str(a.text),original:str(a.original)||null,audio:(Array.isArray(a.audio)?a.audio:[]).filter(c=>okId(c?.id)&&blobs.has(c.id)).map(c=>({id:c.id,secs:Math.max(0,Math.round(+c.secs||0))}))}]}))}));
- const i=j.interview?.i;T.interview={i:Number.isInteger(i)?Math.min(Math.max(i,0),QS.length-1):0,done:j.interview?.done===true};
+ const i=j.interview?.i;T.interview=inOrder({i:Number.isInteger(i)?i:0,done:j.interview?.done===true,v:j.interview?.v});
  return{T,blobs}}
 async function applyFile(mode){
  const{T,blobs}=pending,old=JSON.parse(JSON.stringify(S));for(const[k,b]of blobs)await put('audio',k,b);
@@ -791,69 +864,102 @@ const mems=n=>n+(n===1?' memory':' memories'),who=()=>S.person.name.trim().split
 const whose=()=>{const n=S.person.name.trim();return n?esc(n)+(/s$/i.test(n)?'’':'’s')+' story':'Your story'};
 
 /* ---------- screens ---------- */
+/* ---------- the guide: a small bear with a leaf on his head, who says one short thing at a time ---------- */
+const bearSVG=()=>`<svg class="bear" width="92" height="104" viewBox="0 0 92 104" aria-hidden="true">
+<path class="f" d="M27 72C20 84 21 98 30 101H62C71 98 72 84 65 72"/><path class="f" d="M27 101C20 101 19 93 26 92C33 91 38 95 37 101ZM65 101C72 101 73 93 66 92C59 91 54 95 55 101Z"/><path d="M38 84C41 89 51 89 54 84"/>
+<g class="head"><g class="ear"><path class="f" d="M20 34C11 31 10 18 19 15C26 13 32 18 32 24"/><path d="M20 27C17 25 18 20 22 20"/></g><path class="f" d="M72 34C81 31 82 18 73 15C66 13 60 18 60 24"/><path d="M72 27C75 25 74 20 70 20"/>
+<path class="f" d="M46 19C27 19 17 32 17 47C17 64 30 74 46 74C62 74 75 64 75 47C75 32 65 19 46 19Z"/>
+<path class="f" d="M46 48C37 48 33 53 33 58C33 65 39 68 46 68C53 68 59 65 59 58C59 53 55 48 46 48Z"/><path class="ink" d="M46 56C42 56 41 53 42 52C44 50.5 48 50.5 50 52C51 53 50 56 46 56Z"/><path d="M46 56V60M40 61C42 64 45 63 46 60C47 63 50 64 52 61"/>
+<g class="eyes"><path class="ink" d="M33 42.5a2.1 2.4 0 1 0 .01 0ZM59 42.5a2.1 2.4 0 1 0 .01 0Z"/></g>
+<g class="leaf"><path d="M46 20C46 16 47 13 49 11"/><path class="lf" d="M48 12C52 1 66 0 75 5C70 14 58 18 48 12Z"/><path d="M48 12C56 11 64 9 71 6"/></g></g>
+<path class="f arm al" d="M28 74C20 78 18 87 23 90C28 91 31 85 32 80"/>
+<path class="f cup" d="M30 80C15 78 5 60 6 43C6 35 15 33 18 40C20 47 18 55 27 67"/>
+<path class="f arm ar" d="M64 74C72 78 74 87 69 90C64 91 61 85 60 80"/></svg>`;
+/* what the bear says now, and whether he is listening */
+function bearNow(o={}){
+ if(rec)return rec.asking?['Take your time. Have you finished?','ask']:[rec.msg||'I’m listening. Tap Stop when you have finished.','listen'];
+ if(compare)return['',''];
+ const c=current(),e=c?.e,q=e&&ALLQ.find(q=>q.id===e.q);if(!c||o.bear)return[o.bear||'',''];
+ if(tip&&tip.e===e&&tip.k===c.k)return[tip.t,''];
+ if(e.a[c.k].text.trim())return[follow(e,c.k)||'I have written that down. You can change it, or tap Next.','happy'];
+ if(e!==tryE&&c.k==='describe'&&q?.tender)return['This one can be tender. Skip it if you would rather.',''];
+ return[SR?'Tap Talk, then speak to me. Or type in the box.':'Type your answer in the box, in your own words.','']}
+let guideO={};
+const guideHTML=o=>{guideO=o;const[t,s]=bearNow(o);return t?`<div class="guide pad ${cfg.bear?s:'plain'}" id="guide">${cfg.bear?bearSVG():''}<p id="bearsay" role="status">${t}</p></div>`:''};
+function guide(){const g=$('#guide'),p=$('#bearsay');if(!g||!p)return;const[t,s]=bearNow(guideO);if(p.innerHTML!==t&&t)p.textContent=t;g.className='guide pad '+(cfg.bear?s:'plain')}
+const tryE=newEvent({id:'practice'});
+const nameIn=t=>{let n=t.trim().replace(CUE.name,'').replace(/[.,!?]+$/,'').trim();return n?(n[0].toUpperCase()+n.slice(1)).slice(0,60):''};
 let pick=null,typing=false,family=false,decade=null,cut=null;
 function current(){
- if(route.v==='interview'&&route.sub!=='when'&&S.interview.i>0)return{e:qEvent(QS[S.interview.i]),k:'describe'};
+ if(route.v==='try')return{e:tryE,k:'describe'};
+ if(route.v==='interview'&&route.sub!=='when'&&QS[S.interview.i].id!=='q1')return{e:qEvent(QS[S.interview.i]),k:'describe'};
  if(route.v==='event'&&route.step<5&&ev(route.id))return{e:ev(route.id),k:STEPS[route.step].k}}
 const LANGS={en:'English',es:'Español'},other=LANG==='es'?'en':'es',langBtn=c=>`<button class="${c}" lang="${other}" data-a="lang" data-l="${other}">${LANGS[other]}</button>`;
+const langPill=()=>langBtn('pill');
 let moving=false;
 async function setLang(l){await save();try{localStorage.setItem('mystory-lang',l)}catch{location.hash=l}if(l===LANG)return go({v:'welcome'});moving=true;location.reload()}
 const NAV=[['home','Home'],['chapters','Chapters'],['line','Lifeline'],['years','Years'],['read','Read'],['save','Save'],['settings','Settings']];
 const isDark=()=>getComputedStyle(document.documentElement).colorScheme.trim()==='dark'||(getComputedStyle(document.documentElement).colorScheme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
-const top_=v=>`<header class="top pad"><b>MyStory</b>${NAV.map(([k,t])=>`<button class="wide" data-a="nav" data-v="${k}" ${k===v?'aria-current="page"':''}>${t}</button>`).join('')}<button class="wide" data-a="theme">${isDark()?'Light':'Dark'}</button><button class="menu" data-a="nav" data-v="menu">Menu</button></header>`;
+const top_=v=>`<header class="top pad"><b>MyStory</b>${NAV.map(([k,t])=>`<button class="wide" data-a="nav" data-v="${k}" ${k===v?'aria-current="page"':''}>${t}</button>`).join('')}<button class="wide" data-a="theme">${isDark()?'Light':'Dark'}</button>${langPill()}<button class="menu" data-a="nav" data-v="menu">Menu</button></header>`;
 const page=(v,h)=>top_(v)+`<div class="pad"><div class="wrap">${h}</div></div>`;
 const spoken=q=>q.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${(.15+i*.26/cfg.rate).toFixed(2)}s">${esc(w)}</span>`).join(' ');
-const reader=q=>`<button class="u" id="reader" data-a="read" data-q="${esc(q)}">Read it to me</button>`;
+const reader=q=>`<button class="u" id="reader" data-a="read" data-q="${esc(q)}">Read to me</button>`;
 const clips=(a,edit)=>a.audio.map((c,i)=>`<div class="clip"><span>Recording${a.audio.length>1?' '+(i+1):''}, ${Math.floor(c.secs/60)}:${String(c.secs%60).padStart(2,'0')}</span><audio controls data-clip="${esc(c.id)}"></audio>${edit?`<button class="u" data-a="delclip" data-id="${esc(c.id)}">Delete</button>`:''}</div>`).join('');
-const voiceBtn=t=>oneMic&&SR&&cfg.keep?`<button class="u" data-a="voice">${t}</button>`:'';
 function box(e,k){
  const a=e.a[k],on=rec?.on,has=a.text.trim();
- if(compare)return`<p class="soft">Tidied by ${esc(compare.by)}. Your original is always kept.</p><div class="cards rise"><div><h3>Your words</h3><p>${esc(a.text)}</p><button class="line small" data-a="keepmine">Keep my words</button></div><div><h3>Tidied</h3><p>${esc(compare.text)}</p><button class="main small" data-a="usetidy">Use this version</button></div></div>`;
- if(on)return`<button class="mic on" data-a="rec">Stop</button><p>${rec.words?'Listening':'Recording your voice'} <span id="rectime">0:00</span>. Pauses are fine.</p><p id="recmsg" class="soft">${esc(rec.msg)}</p>${rec.words?`<textarea id="ans" readonly aria-label="Your words so far">${esc(a.text)}</textarea>`:''}`;
+ if(compare)return`<p class="soft">Tidied by ${esc(compare.by)}. Your own words are always kept.</p><div class="cards rise"><div><h3>Your words</h3><p>${esc(a.text)}</p><button class="line small" data-a="keepmine">Keep my words</button></div><div><h3>Tidied</h3><p>${esc(compare.text)}</p><button class="main small" data-a="usetidy">Use this version</button></div></div>`;
+ if(on)return`<textarea id="ans" readonly aria-label="Your words so far">${esc(a.text)}</textarea>${rec.asking?`<div class="two"><button class="main" data-a="rec">Yes, I have finished</button><button class="line" data-a="more">No, keep listening</button></div>`:'<button class="mic on" data-a="rec">Stop</button>'}`;
  const rec_=a.audio.length?`<details><summary class="u">${a.audio.length===1?'1 recording':a.audio.length+' recordings'}</summary>${clips(a,true)}</details>`:'';
- if(!has&&!typing)return`<button class="mic" data-a="rec">Speak</button><div class="row" style="justify-content:center"><button class="u" data-a="type">Type instead</button>${voiceBtn('Just record my voice')}</div>${rec_}`;
- return`<textarea id="ans" aria-label="Your answer" spellcheck="true" lang="en" autocapitalize="sentences" placeholder="Start anywhere you like">${esc(a.text)}</textarea><div class="row spell" id="spell" role="status"></div><div class="row"><button class="main small" data-a="rec">${has?'Speak some more':'Speak instead'}</button>${voiceBtn(a.audio.length?'Record more of my voice':'Record my voice too')}<button class="u" id="tidyb" data-a="tidy" ${has?'':'hidden'}>Tidy up my words</button>${a.original!=null?'<button class="u" data-a="restore">Bring back my original</button>':''}</div>${rec_}`}
-const qscreen=(o)=>`<div class="pad"><div class="row sp" style="min-height:3.4rem"><span class="soft">${o.top}</span><span class="saved soft" id="saved"></span>${reader(o.q)}</div><div class="bar"><i style="width:${o.pct}%"></i></div></div>
+ const field=`<textarea id="ans" class="${has?'':'empty'}" aria-label="Your answer" spellcheck="true" lang="en" autocapitalize="sentences" placeholder="${SR?'Or type here':'Type here'}">${esc(a.text)}</textarea>`;
+ if(!has)return`${SR?'<button class="mic" data-a="rec">Talk</button>':''}${field}<div class="row spell" id="spell" role="status"></div><button class="u" id="tidyb" data-a="tidy" hidden>Tidy up my words</button>${rec_}`;
+ return`${field}<div class="row spell" id="spell" role="status"></div><div class="row acts">${SR?'<button class="main small" data-a="rec">Keep talking</button><button class="line small" data-a="again">Start again</button>':''}<button class="u" id="tidyb" data-a="tidy">Tidy up my words</button>${a.original!=null?'<button class="u" data-a="restore">Bring back my original</button>':''}</div>${rec_}`}
+const qscreen=(o)=>`<div class="pad"><div class="row sp qtop"><span class="soft">${o.top}</span><span class="saved soft" id="saved"></span>${rec?'':reader(o.q)+langPill()}</div><div class="bar"><i style="width:${o.pct}%"></i></div></div>
  <div class="q pad"><div class="qh"><h1 tabindex="-1">${spoken(o.q)}</h1>${o.note?`<p class="soft rise d1">${o.note}</p>`:''}</div><div class="ans">${o.body}</div></div>
- ${o.land===false?'':`<div class="qland" data-id="${esc(o.land)}" data-n="${o.n||0}"></div>`}<div class="foot pad"><div class="row sp">${o.foot}</div></div>`;
+ ${guideHTML(o)}${o.land===false?'':`<div class="qland" data-id="${esc(o.land)}" data-n="${o.n||0}"></div>`}<div class="foot pad"><div class="row sp">${o.foot}</div></div>`;
 const when2=c=>`<div class="yrs"><div><label for="c-from">From</label><input id="c-from" data-c="from" inputmode="numeric" maxlength="4" value="${c.from||''}" placeholder="1974"></div><div><label for="c-to">To</label><input id="c-to" data-c="to" inputmode="numeric" maxlength="4" value="${c.to||''}" placeholder="1983"></div></div>`;
 const chapterPick=e=>`<label for="f-chapter">Which chapter does it belong to?</label><select id="f-chapter" data-f="chapterId"><option value="">Lifeline (no chapter)</option>${S.chapters.map(c=>`<option value="${esc(c.id)}" ${e.chapterId===c.id?'selected':''}>${esc(c.title)}</option>`).join('')}</select>`;
-const sayBtn=(k,t='Say it')=>`<button class="line small" data-a="saywhen" data-k="${k}">${t}</button>`;
+const sayBtn=(k,t='Talk')=>`<button class="line small" data-a="saywhen" data-k="${k}">${t}</button>`;
 const yearIn=e=>`<label for="f-year">Year (a guess is fine)</label><div class="row" style="flex-wrap:nowrap;gap:.7rem"><input id="f-year" data-f="year" inputmode="numeric" maxlength="4" value="${e.year||''}" placeholder="For example 1985" style="flex:1 1 150px;width:auto">${sayBtn('event')}</div><p class="soft" id="whensaid">${e.when?'Saved as “'+esc(e.when)+'”':''}</p>`;
 const whenIn=e=>`<label for="f-when">Or in your own words</label><input id="f-when" data-f="when" value="${esc(e.when)}" placeholder="For example: when I was at school">`;
 const item=e=>`<li><button class="item" data-a="open" data-id="${esc(e.id)}"><strong>${esc(label(e))}</strong><span>${esc([when(e),e.private?'Just for me':'',clipsOf([e]).length?'Recorded':''].filter(Boolean).join(', '))}</span></button></li>`;
 const list=es=>`<ul class="list">${es.map(item).join('')}</ul>`;
 
+let asides=[];
 const V={
 lang:()=>`<div class="hero pad hello"><h1 tabindex="-1"><span class="rise">MyStory</span></h1><p class="rise h2_"><span lang="en">Choose your language</span><br><span lang="es">Elige tu idioma</span></p>${[LANG,other].map((k,i)=>`<button class="main rise h${i+2}_ tongue" lang="${k}" data-a="lang" data-l="${k}">${LANGS[k]}</button>`).join('')}</div><div class="qland" data-id="welcome" data-n="0" data-grow="1"></div>`,
 welcome:()=>`<div class="hero pad hello"><h1 tabindex="-1"><span class="rise">Welcome,</span><span class="rise h2_">This is <b>MyStory</b>.</span></h1>
- <button class="main rise h3_" data-a="nav" data-v="interview">Let’s get started</button><button class="u rise h4_" data-a="loadstory">I already have a story</button><div class="row rise h4_" style="justify-content:center"><button class="u soft" data-a="privacy">Is it private?</button>${langBtn('u soft')}</div></div><div class="qland" data-id="welcome" data-n="0" data-grow="1"></div>`,
-you:()=>`<header class="top pad"><b>MyStory</b></header><div class="hero pad"><h1 class="rise" tabindex="-1">And who is telling this story?</h1><div class="yrs rise d1" style="width:min(100%,520px);grid-template-columns:3fr 2fr"><div><label for="p-name">Your name</label><input id="p-name" autocomplete="name" style="text-align:left" value="${esc(S.person.name)}"></div><div><label for="p-birth">Year of birth</label><input id="p-birth" inputmode="numeric" maxlength="4" value="${S.person.birth||''}" placeholder="1958"></div></div><button class="main rise d2" data-a="iam">Continue</button><button class="u" data-a="iam" data-n="skip">Skip</button></div><div class="qland" data-id="welcome" data-n="12"></div>`,
+ <button class="main rise h3_" data-a="nav" data-v="${cfg.tried?'interview':'try'}">Let’s get started</button><button class="u rise h4_" data-a="loadstory">I already have a story</button><div class="row rise h4_" style="justify-content:center"><button class="u soft" data-a="privacy">Is it private?</button>${langBtn('u soft')}</div></div><div class="qland" data-id="welcome" data-n="0" data-grow="1"></div>`,
+try(){
+ const t=tryE.a.describe.text.trim();
+ if(rec||!t||!route.said)return qscreen({q:'Let’s practise. What is your name?',top:'Practice',pct:0,land:'welcome',n:2,body:box(tryE,'describe'),foot:rec?'<span></span>':`<button data-a="nav" data-v="welcome">Back</button><button class="${t?'go':''}" data-a="trynext" id="next">${t?'Next':'Skip'}</button>`});
+ return qscreen({q:`Hello, ${nameIn(t)}.`,top:'Practice',pct:0,land:'welcome',n:10,bear:SR?'Easy. I can also listen by myself after each question, so you press less.':'That is all there is to it.',body:`<div style="width:min(100%,420px);text-align:left"><label for="p-name">If I heard your name wrong, change it here</label><input id="p-name" autocomplete="name" value="${esc(nameIn(t))}"></div><div class="two">${SR?'<button class="main" data-a="free" data-x="1">Listen by yourself</button><button class="line" data-a="free">I will tap Talk</button>':'<button class="main" data-a="free">Continue</button>'}</div>`,foot:'<button data-a="tryback">Back</button>'})},
+over:()=>`<header class="top pad"><b>MyStory</b>${langPill()}</header><div class="hero pad"><h1 class="rise" tabindex="-1">Start a new story?</h1><p class="rise d1">The story you have now is put aside, not lost. You can bring it back from the Save page.</p><button class="main rise d2" data-a="overyes">Start over</button><button class="line rise d2" style="min-height:3.4rem" data-a="nav" data-v="home">Keep my story</button></div><div class="qland" data-id="welcome" data-n="6"></div>`,
+you:()=>`<header class="top pad"><b>MyStory</b>${langPill()}</header><div class="hero pad"><h1 class="rise" tabindex="-1">And who is telling this story?</h1><div class="yrs rise d1" style="width:min(100%,520px);grid-template-columns:3fr 2fr"><div><label for="p-name">Your name</label><input id="p-name" autocomplete="name" style="text-align:left" value="${esc(S.person.name)}"></div><div><label for="p-birth">Year of birth</label><input id="p-birth" inputmode="numeric" maxlength="4" value="${S.person.birth||''}" placeholder="1958"></div></div><button class="main rise d2" data-a="iam">Continue</button><button class="u" data-a="iam" data-n="skip">Skip</button></div><div class="qland" data-id="welcome" data-n="12"></div>`,
 pdf:pdfView,
-menu:()=>`<header class="top pad"><b>MyStory</b><button data-a="nav" data-v="home">Close</button></header><nav class="big pad rise" aria-label="Main">${NAV.map(([k,t])=>`<button data-a="nav" data-v="${k}">${t}</button>`).join('')}<button data-a="nav" data-v="pdf">Create a PDF</button>${screenBtns('')}<button data-a="theme">${isDark()?'Light mode':'Dark mode'}</button>${langBtn('')}</nav>`,
+menu:()=>`<header class="top pad"><b>MyStory</b>${langPill()}<button data-a="nav" data-v="home">Close</button></header><nav class="big pad rise" aria-label="Main">${NAV.map(([k,t])=>`<button data-a="nav" data-v="${k}">${t}</button>`).join('')}<button data-a="nav" data-v="pdf">Create a PDF</button>${screenBtns('')}<button data-a="nav" data-v="over">Start over</button><button data-a="theme">${isDark()?'Light mode':'Dark mode'}</button></nav>`,
 home(){
  const c=chosen(),L=S.chapters,i=L.indexOf(c);
- if(!S.interview.done)return top_('home')+`<div class="hero pad"><p class="soft rise">Welcome back${who()?', '+esc(who()):''}</p><h1 class="rise d1" tabindex="-1">Let’s carry on with <span class="acc">question ${S.interview.i+1}</span></h1><p class="soft rise d1">${S.interview.i+1} of ${QS.length}. Then we start on your chapters.</p><button class="main rise d2" data-a="nav" data-v="interview">Carry on</button>${L.length?'<div class="row"><button class="u" data-a="finish">Go to my chapters now</button></div>':''}</div>${L.length?'':'<div class="qland" data-id="welcome" data-n="3"></div>'}${L.length?landHTML():''}`;
+ if(!S.interview.done)return top_('home')+`<div class="hero pad"><p class="soft rise">Welcome back${who()?', '+esc(who()):''}</p><h1 class="rise d1" tabindex="-1">Let’s carry on with <span class="acc">question ${S.interview.i+1}</span></h1><p class="soft rise d1">${S.interview.i+1} of ${QS.length}. Then we start on your chapters.</p><button class="main rise d2" data-a="nav" data-v="interview">Carry on</button><div class="row">${L.length?'<button class="u" data-a="finish">Go to my chapters now</button>':''}<button class="u" data-a="nav" data-v="over">Start over</button></div></div>${L.length?'':'<div class="qland" data-id="welcome" data-n="3"></div>'}${L.length?landHTML():''}`;
  if(!c)return top_('home')+`<div class="hero pad"><h1 tabindex="-1">What was the first chapter of your life?</h1><div class="row" style="width:min(100%,560px)"><input id="c-new" aria-label="Chapter title" placeholder="For example: Growing up" style="flex:1 1 200px"><button class="main" data-a="addchap">Add</button></div></div><div class="qland" data-id="welcome" data-n="3"></div>`;
  return top_('home')+`<div class="hero pad" id="hero">${heroHTML(c)}</div>${landHTML()}`},
 when(){const c=chap(route.id);if(!c)return V.home();
- return`<header class="top pad"><b>MyStory</b></header><div class="hero pad">${route.first?`<p class="soft rise">Your outline is in the ground${who()?', '+esc(who()):''}. Now let’s make it bloom.</p>`:''}<h1 class="rise d1" tabindex="-1">Let’s talk about <span class="acc">${esc(c.title)}</span></h1><p class="rise d2">Roughly when was that?</p>${when2(c)}${sayBtn('chapter','Say the years')}<button class="main rise d2" style="margin-top:.2rem" data-a="startchap" data-id="${esc(c.id)}">Start this chapter</button><button class="u" data-a="nav" data-v="home">Not now</button></div><div class="qland" data-id="${esc(c.id)}" data-n="0"></div>`},
+ return`<header class="top pad"><b>MyStory</b>${langPill()}</header><div class="hero pad">${route.first?`<p class="soft rise">Your outline is in the ground${who()?', '+esc(who()):''}. Now let’s make it bloom.</p>`:''}<h1 class="rise d1" tabindex="-1">Let’s talk about <span class="acc">${esc(c.title)}</span></h1><p class="rise d2">Roughly when was that?</p>${when2(c)}${sayBtn('chapter')}<button class="main rise d2" style="margin-top:.2rem" data-a="startchap" data-id="${esc(c.id)}">Start this chapter</button><button class="u" data-a="nav" data-v="home">Not now</button></div><div class="qland" data-id="${esc(c.id)}" data-n="0"></div>`},
 interview(){
- const i=S.interview.i,q=QS[i],o={q:q.q,top:`Question ${i+1} of ${QS.length}`,pct:(i+1)/QS.length*100};
- const foot=(next,skip)=>`<button data-a="${i||route.sub?'iback':'pause'}">${i||route.sub?'Back':'Stop for now'}</button>${i||route.sub?'<button data-a="pause">Stop for now</button>':''}<button class="${skip?'':'go'}" data-a="inext" id="next">${skip?'Skip':next}</button>`;
- if(i===0)return qscreen({...o,note:'A few rough titles are plenty. Add as many as you like.',land:'welcome',n:S.chapters.length,body:`<div class="row" style="width:min(100%,620px)"><input id="c-new" aria-label="Chapter title" placeholder="For example: The Brighton years" style="flex:1 1 180px"><button class="main small" data-a="addchap">Add</button><button class="u" data-a="saychap">Say it</button></div><div class="chips">${S.chapters.map(c=>`<button class="has" data-a="delchap" data-id="${esc(c.id)}" aria-label="Remove ${esc(c.title)}">${esc(c.title)} ×</button>`).join('')}${S.chapters.length<3?IDEAS.filter(t=>!S.chapters.some(c=>c.title===t)).slice(0,S.chapters.length?3:4).map(t=>`<button data-a="idea" data-t="${t}">+ ${t}</button>`).join(''):''}</div>`,foot:foot('Next',!S.chapters.length)});
+ const i=S.interview.i,q=QS[i],o={q:q.q,top:`<span class="far">Question </span>${i+1} of ${QS.length}`,pct:(i+1)/QS.length*100};
+ const foot=(next,skip)=>`<button data-a="${i||route.sub?'iback':'pause'}">${i||route.sub?'Back':'Take a break'}</button>${i||route.sub?'<button data-a="pause">Take a break</button>':''}<button class="${skip?'':'go'}" data-a="inext" id="next">${skip?'Skip':next}</button>`;
+ if(q.id==='q1')return qscreen({...o,bear:'A few rough titles are plenty. Add as many as you like.',land:'welcome',n:S.chapters.length,body:`<div class="row" style="width:min(100%,620px)"><input id="c-new" aria-label="Chapter title" placeholder="For example: The Brighton years" style="flex:1 1 180px"><button class="main small" data-a="addchap">Add</button><button class="u" data-a="saychap">Talk</button></div><div class="chips">${S.chapters.map(c=>`<button class="has" data-a="delchap" data-id="${esc(c.id)}" aria-label="Remove ${esc(c.title)}">${esc(c.title)} ×</button>`).join('')}${S.chapters.length<3?IDEAS.filter(t=>!S.chapters.some(c=>c.title===t)).slice(0,3).map(t=>`<button data-a="idea" data-t="${t}">+ ${t}</button>`).join(''):''}</div>`,foot:foot('Next',!S.chapters.length)});
  const e=qEvent(q);
- if(route.sub==='when')return qscreen({...o,q:'When was that?',top:esc(q.label),note:'Roughly is fine. You can say things like “1965” or “when I was seven”.',land:q.id,n:6,body:`<div style="width:min(100%,460px);text-align:left">${yearIn(e)}${S.chapters.length?chapterPick(e):''}</div>`,foot:foot('Next',false)});
- return qscreen({...o,note:q.tender?'This one can be tender. Skip it if you would rather.':'',land:q.id,body:box(e,'describe'),foot:compare||rec?'<span></span>':foot(i===QS.length-1?'Finish':'Next',!hasText(e))})},
+ if(route.sub==='when')return qscreen({...o,q:'When was that?',top:esc(q.label),bear:'Roughly is fine. You can say things like “1965” or “when I was seven”.',land:q.id,n:6,body:`<div style="width:min(100%,460px);text-align:left">${yearIn(e)}${S.chapters.length?chapterPick(e):''}</div>`,foot:foot('Next',false)});
+ return qscreen({...o,land:q.id,body:box(e,'describe'),foot:compare||rec?'<span></span>':foot(i===QS.length-1?'Finish':'Next',!hasText(e))})},
 event(){
  const e=ev(route.id);if(!e)return V.home();const n=route.step,s=STEPS[n],c=chap(e.chapterId),pl=plain(e),lq=ALLQ.find(q=>q.id===e.q),nx=pl&&n<5?5:n+1,bk=pl&&n===5?0:n-1;
- const foot=(has)=>`<button data-a="${n?'step':'done'}" data-n="${bk}">Back</button>${n<5?`<button data-a="done">${hasText(e)?'Finish here':'Stop for now'}</button>`:''}<button class="${has?'go':''}" data-a="${n<5?(pl&&!has?'done':'step'):'done'}" data-n="${nx}" id="next">${n<5?(has?'Next':'Skip'):'Done'}</button>`;
+ const foot=(has)=>`<button data-a="${n?'step':'done'}" data-n="${bk}">Back</button>${n<5?`<button data-a="done">${hasText(e)?'Finish here':'Take a break'}</button>`:''}<button class="${has?'go':''}" data-a="${n<5?(pl&&!has?'done':'step'):'done'}" data-n="${nx}" id="next">${n<5?(has?'Next':'Skip'):'Done'}</button>`;
  if(n===5)return`<div class="pad"><div class="row sp" style="min-height:3.4rem"><span class="soft">${esc(label(e))}</span></div><div class="bar"><i style="width:100%"></i></div></div><div class="pad" style="flex:1"><div class="wrap" style="max-width:560px"><h1 tabindex="-1">A few details</h1>${yearIn(e)}${chapterPick(e)}<label for="f-title">Give it a title, if you like</label><input id="f-title" data-f="title" spellcheck="true" value="${esc(e.title)}" placeholder="${esc(label(e))}"><label class="check"><input type="checkbox" data-f="private" id="f-private" ${e.private?'checked':''}>Just for me: leave this out when I share</label><details><summary class="u">More options</summary>${whenIn(e)}<label for="f-end">If it lasted longer, the year it ended</label><input id="f-end" data-f="yearEnd" inputmode="numeric" maxlength="4" value="${e.yearEnd||''}"><button class="u" style="margin-top:.8rem" data-a="delev" data-id="${esc(e.id)}">Delete this memory</button></details></div></div><div class="foot pad"><div class="row sp">${foot(true)}</div></div>`;
- const a=e.a[s.k];return qscreen({q:question(e,s.k),note:n===0&&lq?.tender?'This one can be tender. Skip it if you would rather.':'',top:esc(n?label(e):c?c.title:lq?'Lifeline, '+LINE.find(c=>c.qs.includes(lq)).t:'A memory'),pct:pl?60:(n+1)/6*100,land:e.id+s.k,body:box(e,s.k),foot:compare||rec?'<span></span>':foot(a.text.trim()||a.audio.length)})},
+ const a=e.a[s.k];return qscreen({q:question(e,s.k),top:esc(n?label(e):c?c.title:lq?'Lifeline, '+LINE.find(c=>c.qs.includes(lq)).t:'A memory'),pct:pl?60:(n+1)/6*100,land:e.id+s.k,body:box(e,s.k),foot:compare||rec?'<span></span>':foot(a.text.trim()||a.audio.length)})},
 chapters(){
  return page('chapters',`<div class="row sp"><h1 tabindex="-1">Your chapters</h1>${S.chapters.length?`<button class="u" data-a="edit">${editing?'Finished':'Edit'}</button>`:''}</div>
  <ul class="list rise">${S.chapters.map((c,i)=>editing?`<li style="padding:.6rem 0"><div class="row"><input aria-label="Chapter title" data-ch="${esc(c.id)}" value="${esc(c.title)}" style="flex:1 1 200px"><button data-a="move" data-n="-1" data-id="${esc(c.id)}" ${i?'':'disabled'} aria-label="Move ${esc(c.title)} up">Up</button><button data-a="move" data-n="1" data-id="${esc(c.id)}" ${i<S.chapters.length-1?'':'disabled'} aria-label="Move ${esc(c.title)} down">Down</button><button data-a="delchap" data-id="${esc(c.id)}" aria-label="Remove ${esc(c.title)}">Remove</button></div></li>`:`<li><button class="item" data-a="chapter" data-id="${esc(c.id)}"><strong>${esc(c.title)}</strong><span>${esc([span(c),told(c).length?mems(told(c).length):'Ready to begin'].filter(Boolean).join(', '))}</span></button></li>`).join('')}</ul>
- <div class="row"><input id="c-new" aria-label="New chapter title" placeholder="Add a chapter" style="flex:1 1 200px"><button class="line small" data-a="addchap">Add</button><button class="u" data-a="saychap">Say it</button></div>`)},
+ <div class="row"><input id="c-new" aria-label="New chapter title" placeholder="Add a chapter" style="flex:1 1 200px"><button class="line small" data-a="addchap">Add</button><button class="u" data-a="saychap">Talk</button></div>`)},
 chapter(){
  const c=chap(route.id);if(!c)return V.chapters();const es=told(c).sort(byYear);
  return page('chapters',`<p class="soft">${esc([span(c),mems(es.length)].filter(Boolean).join(', '))}</p><h1 tabindex="-1">${esc(c.title)}</h1><div class="row" style="margin:1.2rem 0"><button class="main" data-a="startchap" data-id="${esc(c.id)}">${es.length?'Add to this chapter':'Start this chapter'}</button><button class="u" data-a="nav" data-v="chapters">All chapters</button></div>${es.length?list(es):''}<details><summary class="u">Change the years</summary>${when2(c)}</details>`)},
@@ -883,10 +989,10 @@ save(){
  return page('save',`<h1 tabindex="-1">Save and load</h1>
  ${p?`<div class="box rise"><h2>${esc(p.T.person.name||'This story')}: ${plural(p.T.chapters.length,'chapter')}, ${mems(p.T.events.length)}, ${plural(p.blobs.size,'recording')}</h2>${empty?'':'<p><b>Add</b> keeps your story and puts this one with it. If a memory is in both, the newer version is kept.</p><p><b>Replace</b> swaps your whole story for the one in the file.</p>'}<div class="row">${empty?'<button class="main" data-a="apply" data-m="replace">Open this story</button>':'<button class="main" data-a="apply" data-m="add">Add to my story</button><button class="line" data-a="apply" data-m="replace">Replace my story</button>'}<button class="u" data-a="cancel">Cancel</button></div></div>`:''}
  <p style="margin:1rem 0">Your story saves by itself in this browser as you go. A file is your spare copy, in case this browser or device is lost.</p><p class="soft">${empty?'':cfg.dirty?'You have changes since your last file.':'Your last file is up to date.'}</p>
- <label class="check"><input type="checkbox" id="x-audio" checked>Include my voice recordings (${clipsOf(es).length})</label><label class="check"><input type="checkbox" id="x-private" checked>Include memories marked “Just for me” (${es.filter(e=>e.private).length})</label>
+ ${clipsOf(es).length?`<label class="check"><input type="checkbox" id="x-audio" checked>Include my voice recordings (${clipsOf(es).length})</label>`:''}<label class="check"><input type="checkbox" id="x-private" checked>Include memories marked “Just for me” (${es.filter(e=>e.private).length})</label>
  <p style="margin:.6rem 0 2rem"><button class="main" data-a="download" ${empty?'disabled':''}>Save my story as a file</button></p>
  <h2>Load a file</h2><label for="x-file">Choose a MyStory file (.json)</label><input type="file" id="x-file" accept=".json,application/json">
- ${S.trash.length?`<h2 style="margin-top:2rem">Recently deleted</h2><ul class="list">${S.trash.map(e=>`<li class="row sp"><span>${esc(label(e))}</span><button class="u" data-a="untrash" data-id="${esc(e.id)}">Bring back</button></li>`).join('')}</ul>`:''}`)},
+ ${asides.length?`<h2 style="margin-top:2rem">Put aside</h2><ul class="list">${asides.map((x,i)=>`<li class="row sp"><span>${esc(x.S.person.name||x.S.chapters[0]?.title||'Your earlier story')}, ${mems(x.S.events.filter(e=>!isEmpty(e)).length)}</span><button class="u" data-a="unaside" data-n="${i}">Bring back</button></li>`).join('')}</ul>`:''}${S.trash.length?`<h2 style="margin-top:2rem">Recently deleted</h2><ul class="list">${S.trash.map(e=>`<li class="row sp"><span>${esc(label(e))}</span><button class="u" data-a="untrash" data-id="${esc(e.id)}">Bring back</button></li>`).join('')}</ul>`:''}`)},
 settings:()=>page('settings',`<h1 tabindex="-1">Settings</h1>
  <div class="row" style="margin-top:.8rem">${screenBtns('line small')}</div>
  <label class="check" style="margin-top:1rem"><input type="checkbox" id="s-read" data-s="read" ${cfg.read?'checked':''}>Read each question aloud</label>
@@ -894,7 +1000,7 @@ settings:()=>page('settings',`<h1 tabindex="-1">Settings</h1>
  <label for="s-lang">Language / Idioma</label><select id="s-lang">${Object.entries(LANGS).map(([k,t])=>`<option value="${k}" ${k===LANG?'selected':''}>${t}</option>`).join('')}</select>
  <label for="s-size">Text size</label><select id="s-size" data-s="size">${[['n','Large'],['l','Larger'],['xl','Largest']].map(([k,t])=>`<option value="${k}" ${cfg.size===k?'selected':''}>${t}</option>`).join('')}</select>
  <label for="s-mode">Light or dark</label><select id="s-mode" data-s="mode">${[['','Same as my device'],['light','Light'],['dark','Dark']].map(([k,t])=>`<option value="${k}" ${cfg.mode===k?'selected':''}>${t}</option>`).join('')}</select>
- <label class="check" style="margin-top:1rem"><input type="checkbox" id="s-keep" data-s="keep" ${cfg.keep?'checked':''}>${oneMic&&SR?'Offer to record my voice as well':'Keep recordings of my voice'}</label>${oneMic&&SR?'<p class="soft">Phones let an app write down your words or record your voice, but not both at once. So MyStory writes your words first, and you can record your voice separately.</p>':''}
+ ${SR?`<label class="check"><input type="checkbox" id="s-free" data-s="free" ${cfg.free?'checked':''}>Listen by yourself after each question</label>`:''}<label class="check"><input type="checkbox" id="s-bear" data-s="bear" ${cfg.bear?'checked':''}>Show the bear</label>
  <label class="check"><input type="checkbox" id="s-spell" data-s="spell" ${cfg.spell?'checked':''}>Suggest spellings on a computer</label>
  <label for="s-name">Your name</label><input id="s-name" data-p="name" value="${esc(S.person.name)}"><label for="s-birth">Year you were born</label><input id="s-birth" data-p="birth" inputmode="numeric" maxlength="4" value="${S.person.birth||''}">
  <h2 style="margin:2rem 0 .5rem">Tidying up your words</h2>
@@ -1000,7 +1106,7 @@ const sub=(a,b)=>{let i=0;for(const c of b)if(c===a[i])i++;return i===a.length};
 function fixes(w){const l=w.toLowerCase(),max=l.length<5?1:2,c=[];for(const[x,r]of dict){if(Math.abs(x.length-l.length)>max)continue;const d=dist(l,x,max);if(d<=max)c.push([d*3+r*.55+(x[0]===l[0]?0:2)-(sub(l,x)?2.2:0)-(d<9&&[...l].sort().join('')===[...x].sort().join('')?1.5:0),x])}return c.sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])}
 let spT=0;
 function spell(){clearTimeout(spT);const t=$('#ans');if(!t||!cfg.spell||!laptop||rec)return;spT=setTimeout(async()=>{if(LANG!=='es')await loadDict();const el=$('#spell'),a=$('#ans');if(LANG!=='es'&&!dict||!el||!a||rec)return;const v=a.value,cur=document.activeElement===a?a.selectionStart:-1;let hit=null,maybe=[],f;
-  for(const m of v.matchAll(LANG==='es'?/\p{L}{3,}/gu:/[A-Za-z][A-Za-z'’]*[A-Za-z]/g)){const s=m.index,e=s+m[0].length;if(cur===e&&e===v.length)continue;const start=!s||/[.!?\n]\s*[¿¡“"]?$/.test(v.slice(0,s));if(/^\p{Lu}/u.test(m[0])&&!start||/\p{Lu}/u.test(m[0].slice(1)))continue;if(LANG==='es'){if(!cfg.words.includes(m[0].toLowerCase()))maybe.push(m)}else if(!known(m[0])){hit=m;break}}
+  for(const m of v.matchAll(LANG==='es'?/\p{L}{3,}/gu:/[A-Za-z][A-Za-z'’]*[A-Za-z]/g)){const s=m.index,e=s+m[0].length;if(cur===e&&e===v.length)continue;if(/^\p{Lu}/u.test(m[0])||/\p{Lu}/u.test(m[0].slice(1)))continue;if(LANG==='es'){if(!cfg.words.includes(m[0].toLowerCase()))maybe.push(m)}else if(!known(m[0])){hit=m;break}}
   if(maybe.length){let x;try{x=await esBad(maybe.map(m=>m[0]))}catch{return}if(!el.isConnected||a.value!==v)return;if(x){hit=maybe[x[0]];f=x[1]}}
   if(!hit){el.textContent='';return}f||=fixes(hit[0]);const cap=/^\p{Lu}/u.test(hit[0]);
   el.innerHTML=`<span class="soft">“${esc(hit[0])}”: did you mean</span>${f.map(x=>`<button class="line small" data-a="fix" data-w="${esc(hit[0])}" data-i="${hit.index}" data-x="${esc(cap?x[0].toUpperCase()+x.slice(1):x)}">${esc(x)}</button>`).join('')||'<span>something else?</span>'}<button class="u" data-a="okword" data-w="${esc(hit[0])}">It’s right</button>`;if(document.documentElement.scrollHeight>innerHeight){$('#app').classList.add('still');drawQ()}},500)}
@@ -1029,20 +1135,21 @@ function slide(dir,draw){
 let booted=false;
 function render(stay){
  if(route.v==='event'&&!ev(route.id))route={v:'home'};
- const app=$('#app');app.className=stay?'still':'';app.innerHTML=(V[route.v]||V.home)();app.classList.toggle('typing',!!$('#ans')&&!rec);app.classList.toggle('recording',!!rec);
+ const app=$('#app');app.className=stay?'still':'';app.innerHTML=(V[route.v]||V.home)();app.classList.toggle('typing',!!$('#ans')&&!rec&&(typing||!$('#ans').classList.contains('empty')));app.classList.toggle('recording',!!rec);
  document.querySelectorAll('audio[data-clip]').forEach(async a=>{const b=await get('audio',a.dataset.clip);if(b)a.src=URL.createObjectURL(b);else a.replaceWith('Recording not found')});
  if(route.v==='settings'&&!framed)nanoReady().then(s=>{const p=$('#nano');if(!p)return;p.textContent=s==='available'?'Gemini is ready on this device.':s==='unavailable'?'Gemini cannot run on this device or browser.':'Gemini can run on this device after a one-time download of several gigabytes.';$('#nanoget').hidden=!['downloadable','downloading'].includes(s)});
  drawLand();drawQ();
  const r=$('#reader');if(r&&speaking)r.textContent='Stop reading';
- if(stay){if($('#ans'))spell();return}
- scrollTo(0,0);$('#app h1')?.focus({preventScroll:true});if(cfg.read&&booted&&r&&!rec)speak(r.dataset.q);if(typing)$('#ans')?.focus({preventScroll:true});spell()}
+ if(stay){const t=$('#ans');if(t){if(rec)t.scrollTop=t.scrollHeight;spell()}return}
+ scrollTo(0,0);$('#app h1')?.focus({preventScroll:true});if(booted&&r&&!rec){const c=current();if(cfg.free&&SR&&!typing&&c&&c.e!==tryE&&!c.e.a[c.k].text.trim())autoListen(r.dataset.q);else if(cfg.read)speak(r.dataset.q)}if(typing)$('#ans')?.focus({preventScroll:true});spell()}
 async function go(r){
- hush();compare=null;if(r.v!=='chapters')editing=false;if(r.v!=='save')pending=null;const was=route.v;route=r;
+ turn++;tip=null;hush();compare=null;if(r.v!=='chapters')editing=false;if(r.v!=='save')pending=null;const was=route.v;route=r;
  const keep=r.v==='event'?r.id:null;S.events=S.events.filter(e=>!isEmpty(e)||e.id===keep);
  const a=tabAt(was),b=tabAt(r.v);slide(a<0||b<0||was===r.v?0:Math.sign(b-a),()=>render());put('kv','route',r);await save()}
 const year4=v=>{const n=parseInt(v,10);return n>=1800&&n<=thisYear()?n:null};
 function addChapter(t){t=t.trim();if(!t){$('#c-new')?.focus();return}if(S.chapters.some(c=>c.title.toLowerCase()===t.toLowerCase())){toast('You already have that chapter.');return}const c={id:uid(),title:t.slice(0,120)};S.chapters.push(c);if(route.v==='home')pick=c.id;save();render(true);$('#c-new')?.focus();$('#say').textContent='Added '+t}
-const setNext=()=>{const n=$('#next'),c=current();if(!n||!c)return;const has=c.e.a[c.k].text.trim()||c.e.a[c.k].audio.length;if(route.v==='event'&&plain(c.e))n.dataset.a=has?'step':'done';n.textContent=has?(route.v==='interview'&&S.interview.i===QS.length-1?'Finish':'Next'):'Skip';n.classList.toggle('go',!!has)};
+let tipT=0;
+const setNext=()=>{const n=$('#next'),c=current();clearTimeout(tipT);tipT=setTimeout(()=>{tip=null;guide()},1200);if(!n||!c)return;const has=c.e.a[c.k].text.trim()||c.e.a[c.k].audio.length;if(route.v==='event'&&plain(c.e))n.dataset.a=has?'step':'done';n.textContent=has?(route.v==='interview'&&S.interview.i===QS.length-1?'Finish':'Next'):'Skip';n.classList.toggle('go',!!has)};
 
 const A={
  lang:d=>setLang(d.l),
@@ -1068,10 +1175,10 @@ const A={
  move(d){const i=S.chapters.findIndex(c=>c.id===d.id),j=i+ +d.n;if(S.chapters[j])S.chapters.splice(j,0,S.chapters.splice(i,1)[0]);save();render(true)},
  delchap(d){const i=S.chapters.findIndex(c=>c.id===d.id);if(i<0)return;const c=S.chapters[i],had=S.events.filter(e=>e.chapterId===c.id);S.chapters.splice(i,1);had.forEach(e=>e.chapterId=null);save();render(true);toast(`Removed “${c.title}”.${had.length?' Its memories are kept.':''}`,()=>{S.chapters.splice(i,0,c);had.forEach(e=>e.chapterId=c.id);save();render(true)})},
  inext(){const q=QS[S.interview.i],e=S.events.find(x=>x.q===q.id);
-  if(S.interview.i===0&&$('#c-new')?.value.trim())addChapter($('#c-new').value);
+  if(q.id==='q1'&&$('#c-new')?.value.trim())addChapter($('#c-new').value);
   if(q.dated&&route.sub!=='when'&&e&&hasText(e))return go({v:'interview',sub:'when'});
   if(S.interview.i>=QS.length-1)return A.finish();S.interview.i++;return go({v:'interview'})},
- finish(){S.interview.done=true;if(!S.met&&!S.person.name&&!S.person.birth)return go({v:'you'});const c=suggest();pick=c?.id||null;return go(c?(c.from?{v:'home'}:{v:'when',id:c.id,first:true}):{v:'home'})},
+ finish(){S.interview.done=true;if(!S.met&&!S.person.birth)return go({v:'you'});const c=suggest();pick=c?.id||null;return go(c?(c.from?{v:'home'}:{v:'when',id:c.id,first:true}):{v:'home'})},
  iback(){if(route.sub)return go({v:'interview'});S.interview.i=Math.max(0,S.interview.i-1);return go({v:'interview'})},
  async pause(){await go({v:'home'});if(cfg.dirty)toast('Everything is saved in this browser. Would you like a copy to keep as well?',()=>go({v:'save'}),'Save a copy');else toast('Everything is saved. Carry on whenever you like.')},
  pick:d=>choose(d.id),turn(d){const c=S.chapters[S.chapters.indexOf(chosen())+ +d.n];if(c)choose(c.id)},
@@ -1087,8 +1194,12 @@ const A={
  delev(d){const e=ev(d.id),f=route.from||{v:'home'};S.events=S.events.filter(x=>x!==e);if(!isEmpty(e))S.trash=[e,...S.trash].slice(0,20);go(f);toast('Memory deleted.',()=>A.untrash(d))},
  untrash(d){const e=S.trash.find(x=>x.id===d.id);if(!e)return;S.trash=S.trash.filter(x=>x!==e);if(!chap(e.chapterId))e.chapterId=null;S.events.push(e);save();render(true)},
  delclip(d){const{e,k}=current(),a=e.a[k],i=a.audio.findIndex(c=>c.id===d.id),c=a.audio[i];a.audio.splice(i,1);touch(e);render(true);toast('Recording deleted.',()=>{a.audio.splice(i,0,c);touch(e);render(true)})},
- type(){typing=true;hush();render(true);$('#ans')?.focus()},
- async rec(){if(!rec){typing=false;await startRec()}},async voice(){if(!rec)await startRec(true)},
+ async rec(){typing=false;await startRec()},async again(){typing=false;await startRec({fresh:true})},
+ more(){},
+ trynext(){if(!tryE.a.describe.text.trim())return A.free({});return go({v:'try',said:true})},tryback(){tryE.a.describe.text='';return go({v:'try'})},
+ free(d){const n=$('#p-name')?.value.trim();if(n)S.person.name=n.slice(0,100);cfg.free=!!d.x;cfg.tried=true;saveCfg();return go({v:'interview'})},
+ async overyes(){const old=S;if(S.events.some(e=>!isEmpty(e))||S.chapters.length||S.person.name){asides=[{at:Date.now(),S:JSON.parse(JSON.stringify(S))},...asides].slice(0,5);await put('kv','asides',asides)}S=blank();pick=null;tryE.a.describe.text='';cfg.tried=false;saveCfg();await go({v:'try'});toast('A fresh start. Your earlier story is put aside.',()=>{S=old;asides=asides.slice(1);put('kv','asides',asides);cfg.tried=true;saveCfg();go({v:'home'})})},
+ async unaside(d){const x=asides[+d.n];if(!x)return;const now=JSON.parse(JSON.stringify(S));asides=asides.filter(y=>y!==x);if(now.events.some(e=>!isEmpty(e))||now.chapters.length)asides=[{at:Date.now(),S:now},...asides].slice(0,5);await put('kv','asides',asides);S={...blank(),...x.S};pick=null;await go({v:'home'});toast('Your earlier story is back.')},
  async tidy(d,b){const c=current();b.disabled=true;b.textContent='Tidying…';const src=c.e.a[c.k].text,r=await tidy(src),n=current();if(!n||n.e!==c.e||n.k!==c.k)return;if(r.text===src){render(true);toast('Nothing to tidy. It reads well already.');return}compare=r;render(true)},
  keepmine(){compare=null;render(true)},
  usetidy(){const{e,k}=current(),a=e.a[k];a.original??=a.text;a.text=compare.text;compare=null;touch(e);render(true)},
@@ -1098,9 +1209,12 @@ const A={
  download,apply:d=>applyFile(d.m),cancel(){pending=null;render(true)},
  async nanoget(d,b){b.disabled=true;try{const s=await LanguageModel.create({...nanoOpt,monitor(m){m.addEventListener('downloadprogress',e=>{b.textContent='Downloading '+Math.round(e.loaded*100)+'%'})}});s.destroy?.();render(true)}catch{toast('The download did not finish. The simple clean-up still works.');render(true)}}};
 let busy=false;
-document.addEventListener('click',async x=>{const b=x.target.closest('[data-a]');if(!b||b.disabled||busy)return;const d={...b.dataset};busy=true;
- try{if(rec?.on){await stopRec();if(d.a==='rec'||d.a==='tidy'){render(true);return}}await A[d.a]?.(d,b)}catch(e){console.error(e);toast('Something went wrong. Your story is still saved.')}finally{busy=false}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='c-new'){e.preventDefault();addChapter(e.target.value)}});
+document.addEventListener('click',async x=>{const b=x.target.closest('[data-a]');if(!b||b.disabled)return;const d={...b.dataset};turn++;
+ if(rec){if(d.a==='more'){const R=rec;R.asking='';if(R.hold)return;render(true);wait(R);return}finish(d.a!=='rec');if(d.a==='rec')return}
+ if(busy)return;busy=true;
+ try{await A[d.a]?.(d,b)}catch(e){console.error(e);toast('Something went wrong. Your story is still saved.')}finally{busy=false}});
+document.addEventListener('focusin',e=>{if(e.target.id==='ans'&&!rec)turn++});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rec)return finish();if(e.key==='Enter'&&e.target.id==='c-new'){e.preventDefault();addChapter(e.target.value)}});
 document.addEventListener('input',x=>{const t=x.target,d=t.dataset;
  if(t.id==='ans'){const c=current();if(c&&!rec){c.e.a[c.k].text=t.value;touch(c.e);setNext();growMeadow(t.value);const b=$('#tidyb');if(b)b.hidden=!t.value.trim();spell()}}
  else if(d.f){const e=route.v==='event'?ev(route.id):qEvent(QS[S.interview.i]);e[d.f]=d.f==='private'?t.checked:/^year/.test(d.f)?year4(t.value):d.f==='chapterId'?t.value||null:t.value;touch(e)}
@@ -1119,7 +1233,7 @@ async function openFile(f,fresh){let p;try{p=readFile(JSON.parse(await f.text())
 /* Browsers only allow their own wording on the leaving prompt, so ours appears if the person stays. */
 addEventListener('beforeunload',e=>{if(!cfg.dirty||framed||moving)return;if(saveT)save();e.preventDefault();e.returnValue='';setTimeout(()=>toast('Your story is saved in this browser. Take a copy with you?',()=>go({v:'save'}),'Save a copy'),400)});
 
-(async()=>{const[s,c,r]=await Promise.all([get('kv','story'),get('kv','cfg'),get('kv','route')]);if(s){S={...blank(),...s};S.events.forEach(ownPrompt)}if(c)cfg={...cfg,...c};look();lastJ=JSON.stringify([S.person,S.chapters,S.events.filter(e=>!isEmpty(e))]);if(r&&s)route=r;const begun=s&&(S.chapters.length||S.events.length);if(route.v==='lang')route={v:'welcome'};if(route.v==='welcome'&&begun)route={v:'home'};if(!picked&&!begun)route={v:'lang'};render();booted=true;
+(async()=>{const[s,c,r]=await Promise.all([get('kv','story'),get('kv','cfg'),get('kv','route'),get('kv','asides').then(x=>{asides=x||[]})]);if(s){S={...blank(),...s};S.interview=inOrder(S.interview);S.events.forEach(ownPrompt)}if(c)cfg={...cfg,...c};look();lastJ=JSON.stringify([S.person,S.chapters,S.events.filter(e=>!isEmpty(e))]);if(r&&s)route=r;const begun=s&&(S.chapters.length||S.events.length);if(route.v==='try')route={v:'try'};if(route.v==='lang')route={v:'welcome'};if(route.v==='welcome'&&begun)route={v:'home'};if(!picked&&!begun)route={v:'lang'};render();booted=true;
  try{if(!framed)navigator.storage?.persist?.()}catch{}document.fonts?.ready.then(()=>{if(route.v==='home')drawLand()})})();
 },es(picked){
 const LANG='es';
@@ -1157,9 +1271,10 @@ function yearsES(t){
  return{all:out,words:t.trim().replace(/[.]$/,'')}}
 /* ---------- questions ---------- */
 const QS=[
- {id:'q1',q:'Si tu vida fuera un libro, ¿qué capítulos tendría?',label:'Capítulos'},
+ {id:'q0',q:'¿Dónde creciste?',label:'Donde crecí'},
  {id:'q2',q:'¿Cuál es tu recuerdo más feliz de la infancia?',label:'Mi recuerdo más feliz de la infancia',dated:1},
  {id:'q3',q:'¿Quién te marcó más cuando eras joven?',label:'Quién me marcó'},
+ {id:'q1',q:'¿Cuáles han sido los grandes capítulos de tu vida?',label:'Capítulos'},
  {id:'q4',q:'¿De qué momento sientes más orgullo?',label:'El momento que más me enorgullece',dated:1},
  {id:'q5',q:'¿Cuándo cambió de rumbo tu vida?',label:'Cuando mi vida cambió de rumbo',dated:1},
  {id:'q6',q:'¿Cuál fue una de las épocas más difíciles y qué te ayudó a superarla?',label:'Una época difícil',dated:1,tender:1},
@@ -1175,7 +1290,7 @@ const STEPS=[
  {k:'before',n:'Antes',q:'¿Qué cosas de tu vida te llevaron hasta ahí?'},
  {k:'now',n:'Ahora',q:'¿Cómo lo ves hoy?'}];
 const LINE=[
- {id:'moments',t:'Momentos',qs:['q2',
+ {id:'moments',t:'Momentos',qs:['q0','q2',
   {id:'l1',q:'¿Cuál fue uno de los momentos más felices de tu vida?',label:'Uno de mis momentos más felices',dated:1},'q4','q5',
   {id:'l2',q:'¿Qué recuerdo de la infancia todavía duele un poco?',label:'Un recuerdo difícil de la infancia',dated:1,tender:1},
   {id:'l3',q:'¿Qué momento de tu vida adulta recuerdas como si fuera ayer?',label:'Un momento que aún veo con claridad',dated:1},
@@ -1212,10 +1327,10 @@ const io=async(store,mode,fn)=>{const db=await openDB();return new Promise((ok,n
 const put=async(s,k,v)=>{mem[s].set(k,v);try{await io(s,'readwrite',o=>o.put(v,k))}catch{if(durable){durable=false;toast('Este navegador no está guardando tu historia. Guarda un archivo antes de cerrar la página.')}}};
 const get=async(s,k)=>{if(mem[s].has(k))return mem[s].get(k);try{return await io(s,'readonly',o=>o.get(k))}catch{return undefined}};
 
-const blank=()=>({person:{name:'',birth:null},chapters:[],events:[],interview:{i:0,done:false},trash:[]});
+const blank=()=>({person:{name:'',birth:null},chapters:[],events:[],interview:{i:0,done:false,v:2},trash:[]});
 const answer=()=>({text:'',original:null,audio:[]});
 const newEvent=o=>({id:uid(),q:null,prompt:null,title:'',chapterId:null,year:null,yearEnd:null,when:'',private:false,a:Object.fromEntries(STEPS.map(s=>[s.k,answer()])),created:new Date().toISOString(),updated:new Date().toISOString(),...o});
-let S=blank(),route={v:'welcome'},cfg={size:'n',mode:'',read:true,spell:true,words:[],dirty:false,rate:.95,keep:true,us:false,key:'',model:'gemini-3.5-flash-lite'};
+let S=blank(),route={v:'welcome'},cfg={size:'n',mode:'',free:false,bear:true,read:true,spell:true,words:[],dirty:false,rate:.95,us:false,key:'',model:'gemini-3.5-flash-lite'};
 let pending=null,compare=null,editing=false,rec=null,undoFn=null,saveT=0;
 const hasText=e=>STEPS.some(s=>e.a[s.k].text.trim()||e.a[s.k].audio.length);
 const isEmpty=e=>!hasText(e)&&!e.title.trim();
@@ -1236,8 +1351,9 @@ const touch=e=>{e.updated=new Date().toISOString();soon()};
 
 function toast(msg,undo,word='Deshacer'){undoFn=undo||null;$('#toast').innerHTML=`<span>${esc(msg)}</span>${undo?'<button data-a="undo">'+word+'</button>':''}<button data-a="hush">Cerrar</button>`;$('#toast').hidden=false}
 let speaking=false;
-const voiceState=on=>{speaking=on;const b=$('#reader');if(b)b.textContent=on?'Parar la lectura':'Léelo otra vez'};
-function speak(t){try{speechSynthesis.cancel();const u=new SpeechSynthesisUtterance(t);const v=spanishVoice();u.lang=v?.lang||SPAIN;if(v)u.voice=v;u.rate=+cfg.rate;speak.u=u;u.onstart=()=>{if(speak.u===u)voiceState(true)};u.onend=u.onerror=()=>{if(speak.u===u)voiceState(false)};speechSynthesis.speak(u)}catch{toast('Este navegador no puede leer en voz alta.')}}
+const voiceState=on=>{speaking=on;const b=$('#reader');if(b)b.textContent=on?'Parar la lectura':'Léemelo'};
+function speak(t,done){try{speechSynthesis.cancel();const ps=t.split(/(?<=[,.;:?!])\s+/).filter(Boolean);ps.forEach((p,i)=>{const u=new SpeechSynthesisUtterance(p);{const v=spanishVoice();u.lang=v?.lang||SPAIN;if(v)u.voice=v}u.rate=+cfg.rate;if(!i)u.onstart=()=>{if(speak.u===ps)voiceState(true)};if(i===ps.length-1)u.onend=()=>{if(speak.u===ps)voiceState(false);done?.()};u.onerror=u.onend||null;speechSynthesis.speak(u)});speak.u=ps}catch{done?.();toast('Este navegador no puede leer en voz alta.')}}
+const say=t=>cfg.read?new Promise(r=>{setTimeout(r,wordsIn(t)*650+2500);speak(t,r)}):nap(500);
 const hush=()=>{speak.u=null;if(speaking)voiceState(false);try{speechSynthesis.cancel()}catch{}};
 
 /* ---------- tidy up: Gemini API (US) > Gemini Nano > simple rules ---------- */
@@ -1266,63 +1382,109 @@ async function tidy(t){
 const perms=framed&&self.claude?.use?self.claude.use('permissions').catch(()=>null):null;
 const SR=self.SpeechRecognition||self.webkitSpeechRecognition;
 const join=(a,b)=>a&&b?a.replace(/\s+$/,'')+' '+b.trim():a||b.trim();
-function heard(results){const f=[];let live='';for(const r of results){const t=r[0].transcript.trim();if(!t)continue;if(r.isFinal){if(f.length&&t.toLowerCase().startsWith(f.at(-1).toLowerCase()))f[f.length-1]=t;else f.push(t)}else live=join(live,t)}return[f.join(' '),live]}
+function heard(results){const f=[];let live='';for(const r of results){const t=r[0].transcript.trim();if(!t)continue;if(r.isFinal){if(f.length&&t.toLowerCase().startsWith(f.at(-1).toLowerCase()))f[f.length-1]=t;else f.push(t)}else live=join(live,t)}return[f.join(' '),live,f]}
 /* says what actually went wrong, and always offers the phone keyboard's own microphone */
 function micHelp(why,year){
  const phone=matchMedia('(pointer:coarse)').matches,key=year?' Puedes escribir el año.':phone?' Por ahora, toca el recuadro y usa la tecla del micrófono de tu teclado.':' Puedes escribir.';
  toast((why==='NotFoundError'||why==='audio-capture'?'No se ha podido usar el micrófono. Quizá lo esté usando otra aplicación.'
   :why==='network'?'Para convertir la voz en texto hace falta internet, y no hay conexión.'
-  :why==='service-not-allowed'||why==='language-not-supported'?'Este navegador no puede convertir la voz en texto. Chrome suele poder.'
+  :why==='language-not-supported'?'Este teléfono o navegador no puede convertir el español en texto.'
+  :why==='service-not-allowed'?'Este navegador no puede convertir la voz en texto. Chrome suele poder.'
   :framed?'El micrófono está bloqueado en esta página. Si estás en la aplicación de Claude, abre la página en el navegador del teléfono y toca Permitir.'
   :location.protocol!=='https:'&&!/^(localhost|127\.)/.test(location.hostname)?'El navegador bloquea el micrófono cuando se abre un archivo del dispositivo. Para esto, MyStory necesita una dirección web.'
   :'El micrófono está desactivado para este sitio. Toca el icono junto a la dirección web, abre Permisos y activa el Micrófono.')+key)}
-/* Phones give the microphone to one listener at a time: record and transcribe together, and the transcriber hears silence.
-   So a phone either writes down words (the default) or records the voice. A computer does both at once. */
-const oneMic=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+/* Words that end or continue a turn. "stop" only counts when it is said on its own, after a pause, so a story can contain it. */
+const CUE=LANG==='es'?{
+ stop:/^(?:para|párate|stop|ya|ya está|listo|fin|(?:ya )?he terminado|(?:ya )?terminé|eso es todo|nada más|(?:creo que )?(?:algo|esto) (?:va|está) mal|(?:esto )?no funciona)$/u,
+ lost:/(?<!\p{L})(?:(?:cómo|como) (?:se |lo )?(?:apago|apaga|paro|para|detengo|quito|quita) (?:esto|eso|la grabación|el micrófono)|sigue (?:grabando|escuchando))(?!\p{L})/u,
+ yes:/^(?:sí|si|ya|claro|vale|listo|siguiente|(?:sí |ya )*he terminado|(?:sí )?ya está|(?:sí )?eso es todo)$/u,no:/^(?:no|todavía no|aún no|no todavía|espera|un momento|sigo)$/u,
+ trail:/(?<!\p{L})(?:eh+|em+|mmm*|y|pero|porque|que|entonces|pues|o|con|de|la|el|un|una)$/u,
+ name:/^(?:hola,? )?(?:me llamo|mi nombre es|soy|yo soy)\s+/iu,
+ kin:[[/(?<!\p{L})(?:madre|mamá)(?!\p{L})/iu,'Cuéntame más de tu madre.'],[/(?<!\p{L})(?:padre|papá)(?!\p{L})/iu,'Cuéntame más de tu padre.'],[/(?<!\p{L})abuel[oa]s?(?!\p{L})/iu,'¿Cómo era esa persona?'],[/(?<!\p{L})herman[oa]s?(?!\p{L})/iu,'¿Cómo os llevabais?'],[/(?<!\p{L})(?:colegio|escuela|instituto)(?!\p{L})/iu,'¿Cómo era aquel colegio?'],[/(?<!\p{L})(?:trabajo|trabajaba|trabajé|fábrica|oficina)(?!\p{L})/iu,'¿Cómo era un día de trabajo?']]
+}:{
+ stop:/^(?:(?:please )?stop(?: (?:it|now|listening|recording|please))?|(?:ok |okay )?(?:i'm |i am |i've |i have )?(?:done|finished)|that's (?:it|all)|the end|(?:i think )?something's wrong|(?:this|it) (?:isn't|is not) working)$/,
+ lost:/\b(?:how (?:do|can) (?:i|you) (?:stop|turn off|switch off) (?:this|it)|how (?:do|can) (?:i|you) (?:turn|switch) (?:this|it) off|(?:it's|it is|is it|why is it) still (?:recording|listening))\b/,
+ yes:/^(?:yes|yeah|yep|yes please|ok|okay|next|(?:yes )?(?:i'm |i am |i have |i've )?(?:done|finished)|(?:yes )?that's (?:it|all))$/,no:/^(?:no|not yet|no not yet|wait|hold on|keep going)$/,
+ trail:/\b(?:um+|uh+|er+|erm|and|but|so|because|then|or|with|the|a|my|to|of|was)$/,
+ name:/^(?:(?:hello|hi),? )?(?:my name is|my name's|i'm|i’m|i am|it's|it’s)\s+/i,
+ kin:[[/\b(?:mother|mum|mom|mam)\b/i,'Tell me more about your mother.'],[/\b(?:father|dad)\b/i,'Tell me more about your father.'],[/\b(?:grandmother|grandfather|gran|grandma|grandad|grandpa|nan)\b/i,'What were they like?'],[/\b(?:brother|sister)s?\b/i,'How did you get on together?'],[/\bschool\b/i,'What was that school like?'],[/\b(?:job|work|worked|factory|office)\b/i,'What was a working day like?']]};
+const flat=t=>t.toLowerCase().replace(/[’‘]/g,"'").replace(/[.,!?¿¡;:…]/g,' '),bareSay=t=>flat(t).trim().replace(/\s+/g,' ');
+/* where in the last thing said a request to stop begins, or -1 */
+const cueAt=t=>{if(CUE.stop.test(bareSay(t)))return 0;const m=flat(t).match(CUE.lost);return m?m.index:-1};
+const TONGUES=[...new Set(LANG==='es'?[SPAIN,'es-ES','es-US','es-MX']:[/^en-/.test(navigator.language)?navigator.language:'en-GB','en-GB','en-US'])];
+let tongue=0,turn=0,asked=false,tip=null,lastSR=null;const pushes=new Map(),nap=ms=>new Promise(r=>setTimeout(r,ms));
+const said=R=>[...R.past,...R.fin,R.live].filter(Boolean).join(' ');
+const paint=R=>{R.a.text=R.last=join(R.base,said(R));const b=$('#ans');if(b){b.value=R.a.text;b.scrollTop=b.scrollHeight}growMeadow(R.a.text);touch(R.e)};
 function listen(R){
- if(!SR){R.msg='Este navegador puede grabarte, pero no escribir las palabras. Puedes escribirlas después.';return}
- const go=()=>{const s=R.sr=new SR();s.lang=SPAIN;s.continuous=true;s.interimResults=true;let fin='',live='',err='';const t=Date.now();
-  s.onresult=e=>{[fin,live]=heard(e.results);if(fin||live){R.got=true;R.quick=0;if(R.msg){R.msg='';R.status()}}R.show(join(R.done,fin),live)};
-  s.onerror=e=>{err=e.error;if(['no-speech','aborted'].includes(err))return;R.dead=true;R.why=err;R.msg='Se está grabando tu voz, pero aquí no se han podido escribir las palabras.';R.status()};
-  s.onend=()=>{R.done=join(R.done,join(fin,live));fin=live='';R.show(R.done,'');R.sr=null;
-   if(!R.on){R.ended?.();return}
-   if(!R.dead){R.quick=Date.now()-t<600?R.quick+1:0;if(R.quick>5){R.dead=true;R.why='network'}else{R.again=setTimeout(()=>{if(R.on)go()},R.quick*200);return}}
-   if(!R.m)failWords(R)};
-  try{s.start()}catch{R.dead=true;R.sr=null;if(!R.m)failWords(R)}};
- R.quick=0;go();
- R.hint=setTimeout(()=>{if(R.on&&!R.got&&!R.dead){R.msg=R.m?'Aún no se oyen palabras, pero se está grabando tu voz.':'Aún no se oyen palabras. Prueba a hablar un poco más cerca del teléfono.';R.status()}},8000)}
-async function failWords(R){const got=R.got;await stopRec(true);typing=true;render(true);if(got)toast('He dejado de escuchar, pero lo que has dicho está guardado.');else micHelp(R.why)}
-let asked=false;
-async function startRec(voiceOnly){
- const c=current();if(!c||rec)return;hush();
- const words=!!SR&&!voiceOnly,voice=voiceOnly||!SR||!oneMic;let stream=null;
- if(perms&&!asked){asked=true;const x=await Promise.race([perms,new Promise(r=>setTimeout(r,1500,null))]);try{await x?.request(['microphone','speech'])}catch{}}
- if(voice)try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(x){typing=true;render(true);micHelp(x?.name);return}
- const a=c.e.a[c.k],base=a.text,R=rec={on:true,done:'',dead:false,msg:'',why:'',got:false,t0:Date.now(),stream,e:c.e,a,clip:null,words};
- R.show=(f,l)=>{a.text=join(base,f);const b=$('#ans');if(b){b.value=join(a.text,l);b.scrollTop=b.scrollHeight}growMeadow(join(a.text,l));touch(c.e)};
- R.status=()=>{const x=$('#recmsg');if(x)x.textContent=R.msg};
- if(stream&&(cfg.keep||voiceOnly)&&self.MediaRecorder)try{
-  const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t));
-  const m=R.m=new MediaRecorder(stream,{...(type&&{mimeType:type}),audioBitsPerSecond:32000}),parts=[];const clip={id:uid(),secs:0};
-  m.ondataavailable=e=>{if(!e.data.size)return;parts.push(e.data);clip.secs=Math.round((Date.now()-R.t0)/1000);if(!R.clip){R.clip=clip;a.audio.push(clip);touch(c.e)}R.put=put('audio',clip.id,new Blob(parts,{type:m.mimeType||'audio/webm'}))};
-  m.start(3000)}catch{R.m=null}
- render(true);if(words)listen(R);R.status();
- R.tick=setInterval(()=>{const x=$('#rectime'),s=Math.floor((Date.now()-R.t0)/1000);if(x)x.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},500)}
-async function stopRec(quiet){
- const R=rec;if(!R||!R.on)return;R.on=false;clearInterval(R.tick);clearTimeout(R.hint);clearTimeout(R.again);
- const waits=[];
- if(R.m&&R.m.state!=='inactive')waits.push(new Promise(ok=>{R.m.onstop=ok;R.m.stop()}));
- if(R.sr)waits.push(new Promise(ok=>{R.ended=ok;setTimeout(ok,2500);try{R.sr.stop()}catch{ok()}}));
- await Promise.all(waits);await R.put;R.stream?.getTracks().forEach(t=>t.stop());rec=null;
- if(R.words)R.a.original=null;touch(R.e);await save();if(quiet)return;
- if(R.words&&!R.got)toast(R.clip?'Tu grabación está guardada. No se han podido escribir las palabras; puedes escribirlas si quieres.':'No he entendido ninguna palabra. Inténtalo de nuevo o escribe.');
- else if(!R.words)toast(R.clip?'Tu grabación está guardada.':'No se ha grabado nada. Inténtalo de nuevo.')}
+ const s=R.sr=lastSR=new SR(),t0=Date.now();s.lang=TONGUES[tongue];s.continuous=true;s.interimResults=true;
+ s.onresult=e=>{
+  const[,live,fin]=heard(e.results);
+  /* the last words can arrive just after Stop: keep them, unless the person has already changed something */
+  if(!R.on){if(R.sr===s&&!R.sealed&&Date.now()-R.off<2500&&R.a.text===R.last){R.fin=fin;R.live=live;const b=$('#ans');R.a.text=R.last=join(R.base,said(R));if(b&&current()?.e===R.e&&current().k===R.k)b.value=R.a.text;touch(R.e);guide()}return}
+  if(R.sr!==s||R.hold)return;R.fin=fin;R.live=live;const now=said(R);if(!now||now===R.prev)return;R.prev=now;R.got=true;R.quick=0;R.msg='';paint(R);heed(R)};
+ s.onerror=e=>{if(R.sr!==s||['no-speech','aborted'].includes(e.error))return;
+  if(e.error==='language-not-supported'&&tongue<TONGUES.length-1){tongue++;return}
+  R.why=e.error};
+ s.onend=()=>{if(R.sr!==s||!R.on||R.hold)return;R.past=[said(R)].filter(Boolean);R.fin=[];R.live='';
+  if(R.why)return failed(R);R.quick=Date.now()-t0<600?R.quick+1:0;if(R.quick>6){R.why='network';return failed(R)}
+  R.again=setTimeout(()=>{if(R.on&&!R.hold)listen(R)},R.quick*200)};
+ try{s.start()}catch{R.why='service-not-allowed';failed(R)}}
+function failed(R){const got=R.got,auto=R.auto,why=R.why;finish(true);typing=true;render(true);if(got)toast('He dejado de escuchar, pero lo que has dicho está guardado.');else if(auto)cfg.free=false,saveCfg(),guide();else micHelp(why)}
+/* after every new word: was that "stop", an answer to "have you finished?", or more story? */
+function heed(R){
+ clearTimeout(R.cut);clearTimeout(R.quiet);const last=R.live||R.fin.at(-1)||'',b=bareSay(last),i=cueAt(last);
+ const fresh=R.asking&&said(R)!==R.asking;
+ if(fresh&&CUE.yes.test(b))R.cut=setTimeout(()=>{drop(R);finish()},900);
+ else if(fresh&&CUE.no.test(b))R.cut=setTimeout(()=>{drop(R);const t=said(R);try{R.sr.abort()}catch{}R.past=[t].filter(Boolean);R.fin=[];R.live='';R.prev=t;R.sr=null;R.sealed=false;R.asking='';paint(R);listen(R);render(true);wait(R)},900);
+ else if(i>=0)R.cut=setTimeout(()=>{const full=R.a.text,cut=last.slice(i).trim(),keep=last.slice(0,i).trim();drop(R,keep);R.sealed=true;const a=R.a,e=R.e,k=R.k;finish();toast(`He parado, y he quitado “${cut}”.`,()=>{a.text=full;touch(e);if(current()?.e===e&&current().k===k)render(true)},'Volver a ponerlo')},i?700:1200);
+ else if(fresh){R.asking='';render(true)}
+ wait(R)}
+const drop=(R,keep='')=>{if(R.live)R.live=keep;else{R.fin=R.fin.slice(0,-1);if(keep)R.fin.push(keep)}paint(R);R.sealed=true};
+function wait(R){clearTimeout(R.quiet);R.quiet=setTimeout(()=>{if(!R.on)return;if(!R.got){finish();return}if(R.asking)return finish();askDone(R)},!R.got?20000:R.asking?10000:CUE.trail.test(bareSay(R.live||R.fin.at(-1)||''))?9000:5000)}
+async function askDone(R){
+ R.asking=said(R)||' ';render(true);
+ if(cfg.free&&cfg.read){R.hold=true;R.past=[said(R)].filter(Boolean);R.fin=[];R.live='';const s=R.sr;R.sr=null;try{s?.abort()}catch{}await say('¿Has terminado?');R.hold=false;if(!R.on)return;R.asking=R.prev=said(R)||' ';listen(R)}
+ wait(R)}
+async function startRec(o={}){
+ const c=current();if(!c||rec||!SR)return;hush();turn++;tip=null;
+ if(perms&&!asked){asked=true;const x=await Promise.race([perms,nap(1500)]);try{await x?.request(['microphone','speech'])}catch{}}
+ if(rec||current()?.e!==c.e)return;
+ try{lastSR?.abort()}catch{}
+ const a=c.e.a[c.k],old=a.text;if(o.fresh)a.text='';
+ const R=rec={on:true,e:c.e,k:c.k,a,base:a.text,old:o.fresh?old:'',past:[],fin:[],live:'',prev:'',asking:'',msg:'',why:'',got:false,quick:0,auto:!!o.auto,last:a.text};
+ render(true);listen(R);wait(R);
+ R.hint=setTimeout(()=>{if(R.on&&!R.got){R.msg='Aún no oigo ninguna palabra. Prueba a acercarte un poco más el teléfono.';guide()}},8000)}
+/* Stop is immediate: the words are already saved, and tidying up after the microphone happens behind the scenes */
+function finish(quiet){
+ const R=rec;if(!R)return;R.on=false;R.off=Date.now();for(const t of['cut','quiet','hint','again'])clearTimeout(R[t]);rec=null;if(R.hold)hush();try{R.sr?.stop()}catch{}
+ if(R.got)R.a.original=null;else if(R.old)R.a.text=R.old;touch(R.e);save();if(quiet)return;
+ if(!R.got)tip={e:R.e,k:R.k,t:'Perdona, no he entendido ninguna palabra. Toca Hablar para probar otra vez, o escribe en el recuadro.'};
+ if(R.got&&R.e===tryE&&R.a.text.trim())return go({v:'try',said:true});
+ render(true);$('#ans')?.scrollTo(0,1e6);
+ if(R.got&&R.old)toast('Esto sustituye tu respuesta anterior.',()=>{R.a.text=R.old;touch(R.e);if(current()?.e===R.e)render(true)},'Recuperarla');
+ if(cfg.free&&R.got&&R.e!==tryE)carryOn(R)}
+/* hands-free: one follow-up if the answer was short, then on to the next question */
+async function carryOn(R){
+ const t=++turn,f=follow(R.e,R.k);await nap(500);if(t!==turn)return;
+ if(f){await say(f);if(t!==turn)return;pushes.set(R.e.id+R.k,(pushes.get(R.e.id+R.k)||0)+1);return startRec({auto:true})}
+ tip={e:R.e,k:R.k,t:'¿Seguimos? Di “sí” o toca Siguiente.'};guide();await say('¿Seguimos?');if(t!==turn)return;
+ const h=bareSay(await ear(7000));if(t!==turn)return;
+ if(CUE.yes.test(h))$('#next')?.click();else{tip=null;guide()}}
+const ear=ms=>new Promise(ok=>{let s,h='';const end=()=>{clearTimeout(k);ok(h)},k=setTimeout(()=>{try{s.abort()}catch{}end()},ms);try{lastSR?.abort();s=lastSR=new SR();s.lang=TONGUES[tongue];s.onresult=e=>{h=e.results[0][0].transcript};s.onend=end;s.onerror=()=>{};s.start()}catch{end()}});
+async function autoListen(q){const t=++turn;await say(q);await nap(300);if(t===turn&&!rec&&current()&&!current().e.a[current().k].text.trim())startRec({auto:true})}
+/* a short answer gets one gentle question back, two at most, and never on a tender subject */
+function follow(e,k){
+ const t=e.a[k].text.trim(),n=wordsIn(t),p=pushes.get(e.id+k)||0,q=ALLQ.find(q=>q.id===e.q);if(!n||n>=(p?12:15)||p>1||e===tryE||rec)return'';
+ if(q?.tender)return p?'':'¿Quieres contar algo más?';if(!p)for(const[x,y]of CUE.kin)if(x.test(t))return y;
+ return p?'¿Qué es lo que más recuerdas?':'Cuéntame un poco más.'}
+let saying=null;
 function sayInto(input,btn){
+ if(saying){saying.stop();return}
  if(!SR){toast('Este navegador no puede escribir lo que dices. Escríbelo tú, por favor.');return}
- hush();const s=new SR();s.lang=SPAIN;const was=btn.textContent;btn.textContent='Escuchando…';
- s.onresult=e=>{input.value=e.results[0][0].transcript.replace(/[.]$/,'');input.focus()};
- s.onerror=e=>{if(e.error==='no-speech')toast('No he oído nada. Inténtalo de nuevo.');else if(e.error!=='aborted')micHelp(e.error,!(input instanceof HTMLElement))};
- s.onend=()=>{btn.textContent=was};try{s.start()}catch{s.onend()}}
+ hush();try{lastSR?.abort()}catch{}const s=saying=lastSR=new SR(),was=btn.textContent;s.lang=TONGUES[tongue];btn.textContent='Parar';btn.classList.add('live');let ok=false;
+ s.onresult=e=>{ok=true;input.value=e.results[0][0].transcript.replace(/[.]$/,'');input.focus()};
+ s.onerror=e=>{if(e.error==='language-not-supported'&&tongue<TONGUES.length-1){tongue++;toast('Toca Hablar una vez más, por favor.')}else if(e.error==='no-speech')toast('Perdona, no he oído nada. Toca Hablar para probar otra vez.');else if(e.error!=='aborted')micHelp(e.error,!(input instanceof HTMLElement))};
+ s.onend=()=>{saying=null;btn.textContent=was;btn.classList.remove('live')};try{s.start()}catch{s.onend()}}
 
 /* ---------- save and load files ---------- */
 const dl=self.claude?.use?self.claude.use('downloads').catch(()=>null):null;
@@ -1334,13 +1496,15 @@ async function buildFile(audio,priv){
  const clean=events.map(e=>audio?e:{...e,a:Object.fromEntries(STEPS.map(s=>[s.k,{...e.a[s.k],audio:[]}]))});
  return{missing,json:JSON.stringify({app:'MyStory',version:1,savedAt:new Date().toISOString(),person:S.person,chapters:S.chapters,events:clean,interview:S.interview,audio:out},null,1)}}
 async function download(){
- const audio=$('#x-audio').checked,priv=$('#x-private').checked;toast('Preparando tu archivo…');
+ const audio=!!$('#x-audio')?.checked,priv=$('#x-private').checked;toast('Preparando tu archivo…');
  const{json,missing}=await buildFile(audio,priv),d=new Date(),filename=`MyStory-${d.getFullYear()}-${String(d.getMonth()+1).padStart(2,'0')}-${String(d.getDate()).padStart(2,'0')}.json`,data=new Blob([json],{type:'application/json'});
  try{
   if(framed&&dl){const x=await Promise.race([dl,new Promise(r=>setTimeout(r,8000,null))]);if(!x)throw Error('none');await x.save({filename,data})}
   else{const u=URL.createObjectURL(data),a=document.createElement('a');a.href=u;a.download=filename;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(u),60000)}
   cfg.dirty=false;saveCfg();toast('Tu archivo está listo: '+filename+(missing?'. '+plural(missing,'grabación')+' sin encontrar.':''))}
  catch{toast('No se ha guardado el archivo. Inténtalo de nuevo.')}}
+/* the questions were reordered: find the same place in stories saved before that */
+const inOrder=v=>{let i=v.i||0;if(v.v!==2)i=i?QS.findIndex(q=>q.id==='q'+(i+1)):0;return{i:Math.min(Math.max(i,0),QS.length-1),done:!!v.done,v:2}};
 const str=(x,n=200000)=>typeof x==='string'?x.slice(0,n):'',yr=x=>Number.isInteger(x)&&x>=1800&&x<=2200?x:null,okId=x=>typeof x==='string'&&/^[\w-]{1,64}$/.test(x);
 function readFile(j){
  if(!j||j.app!=='MyStory'||!Array.isArray(j.events)||!Array.isArray(j.chapters))throw Error('Este no es un archivo de MyStory.');
@@ -1351,7 +1515,7 @@ function readFile(j){
  const blobs=new Map();for(const x of Array.isArray(j.audio)?j.audio:[])if(okId(x?.id)&&/^audio\/[\w.+-]+(;[\w=.," -]*)?$/.test(x.type))try{blobs.set(x.id,new Blob([Uint8Array.from(atob(x.data),c=>c.charCodeAt(0))],{type:x.type}))}catch{}
  T.events=j.events.filter(e=>e&&typeof e==='object').map(e=>ownPrompt({id:okId(e.id)?e.id:uid(),q:ALLQ.some(q=>q.id===e.q)?e.q:null,prompt:str(e.prompt,300)||null,title:str(e.title,200),chapterId:ids[e.chapterId]||null,year:yr(e.year),yearEnd:yr(e.yearEnd),when:str(e.when,120),private:e.private===true,created:str(e.created,40)||new Date().toISOString(),updated:str(e.updated,40)||new Date().toISOString(),
   a:Object.fromEntries(STEPS.map(s=>{const a=e.a?.[s.k]||{};return[s.k,{text:str(a.text),original:str(a.original)||null,audio:(Array.isArray(a.audio)?a.audio:[]).filter(c=>okId(c?.id)&&blobs.has(c.id)).map(c=>({id:c.id,secs:Math.max(0,Math.round(+c.secs||0))}))}]}))}));
- const i=j.interview?.i;T.interview={i:Number.isInteger(i)?Math.min(Math.max(i,0),QS.length-1):0,done:j.interview?.done===true};
+ const i=j.interview?.i;T.interview=inOrder({i:Number.isInteger(i)?i:0,done:j.interview?.done===true,v:j.interview?.v});
  return{T,blobs}}
 async function applyFile(mode){
  const{T,blobs}=pending,old=JSON.parse(JSON.stringify(S));for(const[k,b]of blobs)await put('audio',k,b);
@@ -1416,69 +1580,102 @@ const mems=n=>n+(n===1?' recuerdo':' recuerdos'),who=()=>S.person.name.trim().sp
 const whose=()=>{const n=S.person.name.trim();return n?'La historia de '+esc(n):'Tu historia'};
 
 /* ---------- screens ---------- */
+/* ---------- the guide: a small bear with a leaf on his head, who says one short thing at a time ---------- */
+const bearSVG=()=>`<svg class="bear" width="92" height="104" viewBox="0 0 92 104" aria-hidden="true">
+<path class="f" d="M27 72C20 84 21 98 30 101H62C71 98 72 84 65 72"/><path class="f" d="M27 101C20 101 19 93 26 92C33 91 38 95 37 101ZM65 101C72 101 73 93 66 92C59 91 54 95 55 101Z"/><path d="M38 84C41 89 51 89 54 84"/>
+<g class="head"><g class="ear"><path class="f" d="M20 34C11 31 10 18 19 15C26 13 32 18 32 24"/><path d="M20 27C17 25 18 20 22 20"/></g><path class="f" d="M72 34C81 31 82 18 73 15C66 13 60 18 60 24"/><path d="M72 27C75 25 74 20 70 20"/>
+<path class="f" d="M46 19C27 19 17 32 17 47C17 64 30 74 46 74C62 74 75 64 75 47C75 32 65 19 46 19Z"/>
+<path class="f" d="M46 48C37 48 33 53 33 58C33 65 39 68 46 68C53 68 59 65 59 58C59 53 55 48 46 48Z"/><path class="ink" d="M46 56C42 56 41 53 42 52C44 50.5 48 50.5 50 52C51 53 50 56 46 56Z"/><path d="M46 56V60M40 61C42 64 45 63 46 60C47 63 50 64 52 61"/>
+<g class="eyes"><path class="ink" d="M33 42.5a2.1 2.4 0 1 0 .01 0ZM59 42.5a2.1 2.4 0 1 0 .01 0Z"/></g>
+<g class="leaf"><path d="M46 20C46 16 47 13 49 11"/><path class="lf" d="M48 12C52 1 66 0 75 5C70 14 58 18 48 12Z"/><path d="M48 12C56 11 64 9 71 6"/></g></g>
+<path class="f arm al" d="M28 74C20 78 18 87 23 90C28 91 31 85 32 80"/>
+<path class="f cup" d="M30 80C15 78 5 60 6 43C6 35 15 33 18 40C20 47 18 55 27 67"/>
+<path class="f arm ar" d="M64 74C72 78 74 87 69 90C64 91 61 85 60 80"/></svg>`;
+/* what the bear says now, and whether he is listening */
+function bearNow(o={}){
+ if(rec)return rec.asking?['Tómate tu tiempo. ¿Has terminado?','ask']:[rec.msg||'Te escucho. Toca Parar cuando termines.','listen'];
+ if(compare)return['',''];
+ const c=current(),e=c?.e,q=e&&ALLQ.find(q=>q.id===e.q);if(!c||o.bear)return[o.bear||'',''];
+ if(tip&&tip.e===e&&tip.k===c.k)return[tip.t,''];
+ if(e.a[c.k].text.trim())return[follow(e,c.k)||'Ya lo he escrito. Puedes cambiarlo o tocar Siguiente.','happy'];
+ if(e!==tryE&&c.k==='describe'&&q?.tender)return['Esta pregunta puede tocar algo delicado. Sáltala si lo prefieres.',''];
+ return[SR?'Toca Hablar y cuéntamelo. O escribe en el recuadro.':'Escribe tu respuesta en el recuadro, con tus palabras.','']}
+let guideO={};
+const guideHTML=o=>{guideO=o;const[t,s]=bearNow(o);return t?`<div class="guide pad ${cfg.bear?s:'plain'}" id="guide">${cfg.bear?bearSVG():''}<p id="bearsay" role="status">${t}</p></div>`:''};
+function guide(){const g=$('#guide'),p=$('#bearsay');if(!g||!p)return;const[t,s]=bearNow(guideO);if(p.innerHTML!==t&&t)p.textContent=t;g.className='guide pad '+(cfg.bear?s:'plain')}
+const tryE=newEvent({id:'practice'});
+const nameIn=t=>{let n=t.trim().replace(CUE.name,'').replace(/[.,!?]+$/,'').trim();return n?(n[0].toUpperCase()+n.slice(1)).slice(0,60):''};
 let pick=null,typing=false,family=false,decade=null,cut=null;
 function current(){
- if(route.v==='interview'&&route.sub!=='when'&&S.interview.i>0)return{e:qEvent(QS[S.interview.i]),k:'describe'};
+ if(route.v==='try')return{e:tryE,k:'describe'};
+ if(route.v==='interview'&&route.sub!=='when'&&QS[S.interview.i].id!=='q1')return{e:qEvent(QS[S.interview.i]),k:'describe'};
  if(route.v==='event'&&route.step<5&&ev(route.id))return{e:ev(route.id),k:STEPS[route.step].k}}
 const LANGS={en:'English',es:'Español'},other=LANG==='es'?'en':'es',langBtn=c=>`<button class="${c}" lang="${other}" data-a="lang" data-l="${other}">${LANGS[other]}</button>`;
+const langPill=()=>langBtn('pill');
 let moving=false;
 async function setLang(l){await save();try{localStorage.setItem('mystory-lang',l)}catch{location.hash=l}if(l===LANG)return go({v:'welcome'});moving=true;location.reload()}
 const NAV=[['home','Inicio'],['chapters','Capítulos'],['line','Línea de vida'],['years','Años'],['read','Leer'],['save','Guardar'],['settings','Ajustes']];
 const isDark=()=>getComputedStyle(document.documentElement).colorScheme.trim()==='dark'||(getComputedStyle(document.documentElement).colorScheme!=='light'&&matchMedia('(prefers-color-scheme:dark)').matches);
-const top_=v=>`<header class="top pad"><b>MyStory</b>${NAV.map(([k,t])=>`<button class="wide" data-a="nav" data-v="${k}" ${k===v?'aria-current="page"':''}>${t}</button>`).join('')}<button class="wide" data-a="theme">${isDark()?'Claro':'Oscuro'}</button><button class="menu" data-a="nav" data-v="menu">Menú</button></header>`;
+const top_=v=>`<header class="top pad"><b>MyStory</b>${NAV.map(([k,t])=>`<button class="wide" data-a="nav" data-v="${k}" ${k===v?'aria-current="page"':''}>${t}</button>`).join('')}<button class="wide" data-a="theme">${isDark()?'Claro':'Oscuro'}</button>${langPill()}<button class="menu" data-a="nav" data-v="menu">Menú</button></header>`;
 const page=(v,h)=>top_(v)+`<div class="pad"><div class="wrap">${h}</div></div>`;
 const spoken=q=>q.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${(.15+i*.26/cfg.rate).toFixed(2)}s">${esc(w)}</span>`).join(' ');
 const reader=q=>`<button class="u" id="reader" data-a="read" data-q="${esc(q)}">Léemelo</button>`;
 const clips=(a,edit)=>a.audio.map((c,i)=>`<div class="clip"><span>Grabación${a.audio.length>1?' '+(i+1):''}, ${Math.floor(c.secs/60)}:${String(c.secs%60).padStart(2,'0')}</span><audio controls data-clip="${esc(c.id)}"></audio>${edit?`<button class="u" data-a="delclip" data-id="${esc(c.id)}">Borrar</button>`:''}</div>`).join('');
-const voiceBtn=t=>oneMic&&SR&&cfg.keep?`<button class="u" data-a="voice">${t}</button>`:'';
 function box(e,k){
  const a=e.a[k],on=rec?.on,has=a.text.trim();
- if(compare)return`<p class="soft">Pulido con ${esc(compare.by)}. El original se conserva.</p><div class="cards rise"><div><h3>Tus palabras</h3><p>${esc(a.text)}</p><button class="line small" data-a="keepmine">Dejar mis palabras</button></div><div><h3>Pulido</h3><p>${esc(compare.text)}</p><button class="main small" data-a="usetidy">Usar esta versión</button></div></div>`;
- if(on)return`<button class="mic on" data-a="rec">Parar</button><p>${rec.words?'Escuchando':'Grabando tu voz'} <span id="rectime">0:00</span>. Tómate tu tiempo.</p><p id="recmsg" class="soft">${esc(rec.msg)}</p>${rec.words?`<textarea id="ans" readonly aria-label="Tus palabras hasta ahora">${esc(a.text)}</textarea>`:''}`;
+ if(compare)return`<p class="soft">Pulido con ${esc(compare.by)}. Tus propias palabras siempre se conservan.</p><div class="cards rise"><div><h3>Tus palabras</h3><p>${esc(a.text)}</p><button class="line small" data-a="keepmine">Dejar mis palabras</button></div><div><h3>Pulido</h3><p>${esc(compare.text)}</p><button class="main small" data-a="usetidy">Usar esta versión</button></div></div>`;
+ if(on)return`<textarea id="ans" readonly aria-label="Tus palabras hasta ahora">${esc(a.text)}</textarea>${rec.asking?`<div class="two"><button class="main" data-a="rec">Sí, he terminado</button><button class="line" data-a="more">No, sigue escuchando</button></div>`:'<button class="mic on" data-a="rec">Parar</button>'}`;
  const rec_=a.audio.length?`<details><summary class="u">${a.audio.length===1?'1 grabación':a.audio.length+' grabaciones'}</summary>${clips(a,true)}</details>`:'';
- if(!has&&!typing)return`<button class="mic" data-a="rec">Hablar</button><div class="row" style="justify-content:center"><button class="u" data-a="type">Prefiero escribir</button>${voiceBtn('Solo grabar mi voz')}</div>${rec_}`;
- return`<textarea id="ans" aria-label="Tu respuesta" spellcheck="true" lang="es" autocapitalize="sentences" placeholder="Empieza por donde quieras">${esc(a.text)}</textarea><div class="row spell" id="spell" role="status"></div><div class="row"><button class="main small" data-a="rec">${has?'Hablar más':'Mejor hablar'}</button>${voiceBtn(a.audio.length?'Grabar más mi voz':'Grabar también mi voz')}<button class="u" id="tidyb" data-a="tidy" ${has?'':'hidden'}>Pulir mis palabras</button>${a.original!=null?'<button class="u" data-a="restore">Recuperar mi original</button>':''}</div>${rec_}`}
-const qscreen=(o)=>`<div class="pad"><div class="row sp" style="min-height:3.4rem"><span class="soft">${o.top}</span><span class="saved soft" id="saved"></span>${reader(o.q)}</div><div class="bar"><i style="width:${o.pct}%"></i></div></div>
+ const field=`<textarea id="ans" class="${has?'':'empty'}" aria-label="Tu respuesta" spellcheck="true" lang="es" autocapitalize="sentences" placeholder="${SR?'O escribe aquí':'Escribe aquí'}">${esc(a.text)}</textarea>`;
+ if(!has)return`${SR?'<button class="mic" data-a="rec">Hablar</button>':''}${field}<div class="row spell" id="spell" role="status"></div><button class="u" id="tidyb" data-a="tidy" hidden>Pulir mis palabras</button>${rec_}`;
+ return`${field}<div class="row spell" id="spell" role="status"></div><div class="row acts">${SR?'<button class="main small" data-a="rec">Hablar más</button><button class="line small" data-a="again">Repetir</button>':''}<button class="u" id="tidyb" data-a="tidy">Pulir mis palabras</button>${a.original!=null?'<button class="u" data-a="restore">Recuperar mi original</button>':''}</div>${rec_}`}
+const qscreen=(o)=>`<div class="pad"><div class="row sp qtop"><span class="soft">${o.top}</span><span class="saved soft" id="saved"></span>${rec?'':reader(o.q)+langPill()}</div><div class="bar"><i style="width:${o.pct}%"></i></div></div>
  <div class="q pad"><div class="qh"><h1 tabindex="-1">${spoken(o.q)}</h1>${o.note?`<p class="soft rise d1">${o.note}</p>`:''}</div><div class="ans">${o.body}</div></div>
- ${o.land===false?'':`<div class="qland" data-id="${esc(o.land)}" data-n="${o.n||0}"></div>`}<div class="foot pad"><div class="row sp">${o.foot}</div></div>`;
+ ${guideHTML(o)}${o.land===false?'':`<div class="qland" data-id="${esc(o.land)}" data-n="${o.n||0}"></div>`}<div class="foot pad"><div class="row sp">${o.foot}</div></div>`;
 const when2=c=>`<div class="yrs"><div><label for="c-from">Desde</label><input id="c-from" data-c="from" inputmode="numeric" maxlength="4" value="${c.from||''}" placeholder="1974"></div><div><label for="c-to">Hasta</label><input id="c-to" data-c="to" inputmode="numeric" maxlength="4" value="${c.to||''}" placeholder="1983"></div></div>`;
 const chapterPick=e=>`<label for="f-chapter">¿A qué capítulo pertenece?</label><select id="f-chapter" data-f="chapterId"><option value="">Línea de vida (sin capítulo)</option>${S.chapters.map(c=>`<option value="${esc(c.id)}" ${e.chapterId===c.id?'selected':''}>${esc(c.title)}</option>`).join('')}</select>`;
-const sayBtn=(k,t='Decirlo')=>`<button class="line small" data-a="saywhen" data-k="${k}">${t}</button>`;
+const sayBtn=(k,t='Hablar')=>`<button class="line small" data-a="saywhen" data-k="${k}">${t}</button>`;
 const yearIn=e=>`<label for="f-year">Año (vale uno aproximado)</label><div class="row" style="flex-wrap:nowrap;gap:.7rem"><input id="f-year" data-f="year" inputmode="numeric" maxlength="4" value="${e.year||''}" placeholder="Por ejemplo, 1985" style="flex:1 1 150px;width:auto">${sayBtn('event')}</div><p class="soft" id="whensaid">${e.when?'Guardado como “'+esc(e.when)+'”':''}</p>`;
 const whenIn=e=>`<label for="f-when">O con tus propias palabras</label><input id="f-when" data-f="when" value="${esc(e.when)}" placeholder="Por ejemplo: cuando iba al colegio">`;
 const item=e=>`<li><button class="item" data-a="open" data-id="${esc(e.id)}"><strong>${esc(label(e))}</strong><span>${esc([when(e),e.private?'Solo para mí':'',clipsOf([e]).length?'Con grabación':''].filter(Boolean).join(', '))}</span></button></li>`;
 const list=es=>`<ul class="list">${es.map(item).join('')}</ul>`;
 
+let asides=[];
 const V={
 lang:()=>`<div class="hero pad hello"><h1 tabindex="-1"><span class="rise">MyStory</span></h1><p class="rise h2_"><span lang="en">Choose your language</span><br><span lang="es">Elige tu idioma</span></p>${[LANG,other].map((k,i)=>`<button class="main rise h${i+2}_ tongue" lang="${k}" data-a="lang" data-l="${k}">${LANGS[k]}</button>`).join('')}</div><div class="qland" data-id="welcome" data-n="0" data-grow="1"></div>`,
 welcome:()=>`<div class="hero pad hello"><h1 tabindex="-1"><span class="rise">Te damos la bienvenida.</span><span class="rise h2_">Esto es <b>MyStory</b>.</span></h1>
- <button class="main rise h3_" data-a="nav" data-v="interview">Empecemos</button><button class="u rise h4_" data-a="loadstory">Ya tengo una historia</button><div class="row rise h4_" style="justify-content:center"><button class="u soft" data-a="privacy">¿Es privado?</button>${langBtn('u soft')}</div></div><div class="qland" data-id="welcome" data-n="0" data-grow="1"></div>`,
-you:()=>`<header class="top pad"><b>MyStory</b></header><div class="hero pad"><h1 class="rise" tabindex="-1">¿Y quién cuenta esta historia?</h1><div class="yrs rise d1" style="width:min(100%,520px);grid-template-columns:3fr 2fr"><div><label for="p-name">Tu nombre</label><input id="p-name" autocomplete="name" style="text-align:left" value="${esc(S.person.name)}"></div><div><label for="p-birth">Año de nacimiento</label><input id="p-birth" inputmode="numeric" maxlength="4" value="${S.person.birth||''}" placeholder="1958"></div></div><button class="main rise d2" data-a="iam">Continuar</button><button class="u" data-a="iam" data-n="skip">Saltar</button></div><div class="qland" data-id="welcome" data-n="12"></div>`,
+ <button class="main rise h3_" data-a="nav" data-v="${cfg.tried?'interview':'try'}">Empecemos</button><button class="u rise h4_" data-a="loadstory">Ya tengo una historia</button><div class="row rise h4_" style="justify-content:center"><button class="u soft" data-a="privacy">¿Es privado?</button>${langBtn('u soft')}</div></div><div class="qland" data-id="welcome" data-n="0" data-grow="1"></div>`,
+try(){
+ const t=tryE.a.describe.text.trim();
+ if(rec||!t||!route.said)return qscreen({q:'Vamos a practicar. ¿Cómo te llamas?',top:'Práctica',pct:0,land:'welcome',n:2,body:box(tryE,'describe'),foot:rec?'<span></span>':`<button data-a="nav" data-v="welcome">Atrás</button><button class="${t?'go':''}" data-a="trynext" id="next">${t?'Siguiente':'Saltar'}</button>`});
+ return qscreen({q:`Hola, ${nameIn(t)}.`,top:'Práctica',pct:0,land:'welcome',n:10,bear:SR?'Así de fácil. También puedo escucharte yo solo, sin que toques nada.':'Así de fácil.',body:`<div style="width:min(100%,420px);text-align:left"><label for="p-name">Si no he entendido bien tu nombre, cámbialo aquí</label><input id="p-name" autocomplete="name" value="${esc(nameIn(t))}"></div><div class="two">${SR?'<button class="main" data-a="free" data-x="1">Escucha tú solo</button><button class="line" data-a="free">Yo tocaré Hablar</button>':'<button class="main" data-a="free">Continuar</button>'}</div>`,foot:'<button data-a="tryback">Atrás</button>'})},
+over:()=>`<header class="top pad"><b>MyStory</b>${langPill()}</header><div class="hero pad"><h1 class="rise" tabindex="-1">¿Empezar una historia nueva?</h1><p class="rise d1">La historia que tienes ahora se aparta, no se pierde. Puedes recuperarla en la página Guardar.</p><button class="main rise d2" data-a="overyes">Empezar de nuevo</button><button class="line rise d2" style="min-height:3.4rem" data-a="nav" data-v="home">Seguir con la mía</button></div><div class="qland" data-id="welcome" data-n="6"></div>`,
+you:()=>`<header class="top pad"><b>MyStory</b>${langPill()}</header><div class="hero pad"><h1 class="rise" tabindex="-1">¿Y quién cuenta esta historia?</h1><div class="yrs rise d1" style="width:min(100%,520px);grid-template-columns:3fr 2fr"><div><label for="p-name">Tu nombre</label><input id="p-name" autocomplete="name" style="text-align:left" value="${esc(S.person.name)}"></div><div><label for="p-birth">Año de nacimiento</label><input id="p-birth" inputmode="numeric" maxlength="4" value="${S.person.birth||''}" placeholder="1958"></div></div><button class="main rise d2" data-a="iam">Continuar</button><button class="u" data-a="iam" data-n="skip">Saltar</button></div><div class="qland" data-id="welcome" data-n="12"></div>`,
 pdf:pdfView,
-menu:()=>`<header class="top pad"><b>MyStory</b><button data-a="nav" data-v="home">Cerrar</button></header><nav class="big pad rise" aria-label="Principal">${NAV.map(([k,t])=>`<button data-a="nav" data-v="${k}">${t}</button>`).join('')}<button data-a="nav" data-v="pdf">Crear un PDF</button>${screenBtns('')}<button data-a="theme">${isDark()?'Modo claro':'Modo oscuro'}</button>${langBtn('')}</nav>`,
+menu:()=>`<header class="top pad"><b>MyStory</b>${langPill()}<button data-a="nav" data-v="home">Cerrar</button></header><nav class="big pad rise" aria-label="Principal">${NAV.map(([k,t])=>`<button data-a="nav" data-v="${k}">${t}</button>`).join('')}<button data-a="nav" data-v="pdf">Crear un PDF</button>${screenBtns('')}<button data-a="nav" data-v="over">Empezar de nuevo</button><button data-a="theme">${isDark()?'Modo claro':'Modo oscuro'}</button></nav>`,
 home(){
  const c=chosen(),L=S.chapters,i=L.indexOf(c);
- if(!S.interview.done)return top_('home')+`<div class="hero pad"><p class="soft rise">Hola de nuevo${who()?', '+esc(who()):''}</p><h1 class="rise d1" tabindex="-1">Sigamos con la <span class="acc">pregunta ${S.interview.i+1}</span></h1><p class="soft rise d1">${S.interview.i+1} de ${QS.length}. Después empezamos con tus capítulos.</p><button class="main rise d2" data-a="nav" data-v="interview">Seguir</button>${L.length?'<div class="row"><button class="u" data-a="finish">Ir ya a mis capítulos</button></div>':''}</div>${L.length?'':'<div class="qland" data-id="welcome" data-n="3"></div>'}${L.length?landHTML():''}`;
+ if(!S.interview.done)return top_('home')+`<div class="hero pad"><p class="soft rise">Hola de nuevo${who()?', '+esc(who()):''}</p><h1 class="rise d1" tabindex="-1">Sigamos con la <span class="acc">pregunta ${S.interview.i+1}</span></h1><p class="soft rise d1">${S.interview.i+1} de ${QS.length}. Después empezamos con tus capítulos.</p><button class="main rise d2" data-a="nav" data-v="interview">Seguir</button><div class="row">${L.length?'<button class="u" data-a="finish">Ir ya a mis capítulos</button>':''}<button class="u" data-a="nav" data-v="over">Empezar de nuevo</button></div></div>${L.length?'':'<div class="qland" data-id="welcome" data-n="3"></div>'}${L.length?landHTML():''}`;
  if(!c)return top_('home')+`<div class="hero pad"><h1 tabindex="-1">¿Cuál fue el primer capítulo de tu vida?</h1><div class="row" style="width:min(100%,560px)"><input id="c-new" aria-label="Título del capítulo" placeholder="Por ejemplo: La infancia" style="flex:1 1 200px"><button class="main" data-a="addchap">Añadir</button></div></div><div class="qland" data-id="welcome" data-n="3"></div>`;
  return top_('home')+`<div class="hero pad" id="hero">${heroHTML(c)}</div>${landHTML()}`},
 when(){const c=chap(route.id);if(!c)return V.home();
- return`<header class="top pad"><b>MyStory</b></header><div class="hero pad">${route.first?`<p class="soft rise">Ya has sembrado tu historia${who()?', '+esc(who()):''}. Ahora hagámosla florecer.</p>`:''}<h1 class="rise d1" tabindex="-1">Hablemos de <span class="acc">${esc(c.title)}</span></h1><p class="rise d2">¿Cuándo fue, más o menos?</p>${when2(c)}${sayBtn('chapter','Decir los años')}<button class="main rise d2" style="margin-top:.2rem" data-a="startchap" data-id="${esc(c.id)}">Empezar este capítulo</button><button class="u" data-a="nav" data-v="home">Ahora no</button></div><div class="qland" data-id="${esc(c.id)}" data-n="0"></div>`},
+ return`<header class="top pad"><b>MyStory</b>${langPill()}</header><div class="hero pad">${route.first?`<p class="soft rise">Ya has sembrado tu historia${who()?', '+esc(who()):''}. Ahora hagámosla florecer.</p>`:''}<h1 class="rise d1" tabindex="-1">Hablemos de <span class="acc">${esc(c.title)}</span></h1><p class="rise d2">¿Cuándo fue, más o menos?</p>${when2(c)}${sayBtn('chapter')}<button class="main rise d2" style="margin-top:.2rem" data-a="startchap" data-id="${esc(c.id)}">Empezar este capítulo</button><button class="u" data-a="nav" data-v="home">Ahora no</button></div><div class="qland" data-id="${esc(c.id)}" data-n="0"></div>`},
 interview(){
- const i=S.interview.i,q=QS[i],o={q:q.q,top:`Pregunta ${i+1} de ${QS.length}`,pct:(i+1)/QS.length*100};
+ const i=S.interview.i,q=QS[i],o={q:q.q,top:`<span class="far">Pregunta </span>${i+1} de ${QS.length}`,pct:(i+1)/QS.length*100};
  const foot=(next,skip)=>`<button data-a="${i||route.sub?'iback':'pause'}">${i||route.sub?'Atrás':'Pausar'}</button>${i||route.sub?'<button data-a="pause">Pausar</button>':''}<button class="${skip?'':'go'}" data-a="inext" id="next">${skip?'Saltar':next}</button>`;
- if(i===0)return qscreen({...o,note:'Basta con títulos sencillos. Añade los que quieras.',land:'welcome',n:S.chapters.length,body:`<div class="row" style="width:min(100%,620px)"><input id="c-new" aria-label="Título del capítulo" placeholder="Por ejemplo: Los años en Sevilla" style="flex:1 1 180px"><button class="main small" data-a="addchap">Añadir</button><button class="u" data-a="saychap">Decirlo</button></div><div class="chips">${S.chapters.map(c=>`<button class="has" data-a="delchap" data-id="${esc(c.id)}" aria-label="Quitar ${esc(c.title)}">${esc(c.title)} ×</button>`).join('')}${S.chapters.length<3?IDEAS.filter(t=>!S.chapters.some(c=>c.title===t)).slice(0,S.chapters.length?3:4).map(t=>`<button data-a="idea" data-t="${t}">+ ${t}</button>`).join(''):''}</div>`,foot:foot('Siguiente',!S.chapters.length)});
+ if(q.id==='q1')return qscreen({...o,bear:'Basta con títulos sencillos. Añade los que quieras.',land:'welcome',n:S.chapters.length,body:`<div class="row" style="width:min(100%,620px)"><input id="c-new" aria-label="Título del capítulo" placeholder="Por ejemplo: Los años en Sevilla" style="flex:1 1 180px"><button class="main small" data-a="addchap">Añadir</button><button class="u" data-a="saychap">Hablar</button></div><div class="chips">${S.chapters.map(c=>`<button class="has" data-a="delchap" data-id="${esc(c.id)}" aria-label="Quitar ${esc(c.title)}">${esc(c.title)} ×</button>`).join('')}${S.chapters.length<3?IDEAS.filter(t=>!S.chapters.some(c=>c.title===t)).slice(0,3).map(t=>`<button data-a="idea" data-t="${t}">+ ${t}</button>`).join(''):''}</div>`,foot:foot('Siguiente',!S.chapters.length)});
  const e=qEvent(q);
- if(route.sub==='when')return qscreen({...o,q:'¿Cuándo fue eso?',top:esc(q.label),note:'Más o menos está bien. Puedes decir “1965” o “cuando tenía siete años”.',land:q.id,n:6,body:`<div style="width:min(100%,460px);text-align:left">${yearIn(e)}${S.chapters.length?chapterPick(e):''}</div>`,foot:foot('Siguiente',false)});
- return qscreen({...o,note:q.tender?'Esta pregunta puede tocar algo delicado. Sáltala si lo prefieres.':'',land:q.id,body:box(e,'describe'),foot:compare||rec?'<span></span>':foot(i===QS.length-1?'Terminar':'Siguiente',!hasText(e))})},
+ if(route.sub==='when')return qscreen({...o,q:'¿Cuándo fue eso?',top:esc(q.label),bear:'Más o menos está bien. Puedes decir “1965” o “cuando tenía siete años”.',land:q.id,n:6,body:`<div style="width:min(100%,460px);text-align:left">${yearIn(e)}${S.chapters.length?chapterPick(e):''}</div>`,foot:foot('Siguiente',false)});
+ return qscreen({...o,land:q.id,body:box(e,'describe'),foot:compare||rec?'<span></span>':foot(i===QS.length-1?'Terminar':'Siguiente',!hasText(e))})},
 event(){
  const e=ev(route.id);if(!e)return V.home();const n=route.step,s=STEPS[n],c=chap(e.chapterId),pl=plain(e),lq=ALLQ.find(q=>q.id===e.q),nx=pl&&n<5?5:n+1,bk=pl&&n===5?0:n-1;
  const foot=(has)=>`<button data-a="${n?'step':'done'}" data-n="${bk}">Atrás</button>${n<5?`<button data-a="done">${hasText(e)?'Terminar aquí':'Pausar'}</button>`:''}<button class="${has?'go':''}" data-a="${n<5?(pl&&!has?'done':'step'):'done'}" data-n="${nx}" id="next">${n<5?(has?'Siguiente':'Saltar'):'Listo'}</button>`;
  if(n===5)return`<div class="pad"><div class="row sp" style="min-height:3.4rem"><span class="soft">${esc(label(e))}</span></div><div class="bar"><i style="width:100%"></i></div></div><div class="pad" style="flex:1"><div class="wrap" style="max-width:560px"><h1 tabindex="-1">Algunos detalles</h1>${yearIn(e)}${chapterPick(e)}<label for="f-title">Ponle un título, si quieres</label><input id="f-title" data-f="title" spellcheck="true" value="${esc(e.title)}" placeholder="${esc(label(e))}"><label class="check"><input type="checkbox" data-f="private" id="f-private" ${e.private?'checked':''}>Solo para mí: no incluirlo cuando comparta</label><details><summary class="u">Más opciones</summary>${whenIn(e)}<label for="f-end">Si duró más, el año en que terminó</label><input id="f-end" data-f="yearEnd" inputmode="numeric" maxlength="4" value="${e.yearEnd||''}"><button class="u" style="margin-top:.8rem" data-a="delev" data-id="${esc(e.id)}">Borrar este recuerdo</button></details></div></div><div class="foot pad"><div class="row sp">${foot(true)}</div></div>`;
- const a=e.a[s.k];return qscreen({q:question(e,s.k),note:n===0&&lq?.tender?'Esta pregunta puede tocar algo delicado. Sáltala si lo prefieres.':'',top:esc(n?label(e):c?c.title:lq?'Línea de vida: '+LINE.find(c=>c.qs.includes(lq)).t:'Un recuerdo'),pct:pl?60:(n+1)/6*100,land:e.id+s.k,body:box(e,s.k),foot:compare||rec?'<span></span>':foot(a.text.trim()||a.audio.length)})},
+ const a=e.a[s.k];return qscreen({q:question(e,s.k),top:esc(n?label(e):c?c.title:lq?'Línea de vida: '+LINE.find(c=>c.qs.includes(lq)).t:'Un recuerdo'),pct:pl?60:(n+1)/6*100,land:e.id+s.k,body:box(e,s.k),foot:compare||rec?'<span></span>':foot(a.text.trim()||a.audio.length)})},
 chapters(){
  return page('chapters',`<div class="row sp"><h1 tabindex="-1">Tus capítulos</h1>${S.chapters.length?`<button class="u" data-a="edit">${editing?'Terminado':'Editar'}</button>`:''}</div>
  <ul class="list rise">${S.chapters.map((c,i)=>editing?`<li style="padding:.6rem 0"><div class="row"><input aria-label="Título del capítulo" data-ch="${esc(c.id)}" value="${esc(c.title)}" style="flex:1 1 200px"><button data-a="move" data-n="-1" data-id="${esc(c.id)}" ${i?'':'disabled'} aria-label="Subir ${esc(c.title)}">Subir</button><button data-a="move" data-n="1" data-id="${esc(c.id)}" ${i<S.chapters.length-1?'':'disabled'} aria-label="Bajar ${esc(c.title)}">Bajar</button><button data-a="delchap" data-id="${esc(c.id)}" aria-label="Quitar ${esc(c.title)}">Quitar</button></div></li>`:`<li><button class="item" data-a="chapter" data-id="${esc(c.id)}"><strong>${esc(c.title)}</strong><span>${esc([span(c),told(c).length?mems(told(c).length):'Por empezar'].filter(Boolean).join(', '))}</span></button></li>`).join('')}</ul>
- <div class="row"><input id="c-new" aria-label="Título del capítulo nuevo" placeholder="Añadir un capítulo" style="flex:1 1 200px"><button class="line small" data-a="addchap">Añadir</button><button class="u" data-a="saychap">Decirlo</button></div>`)},
+ <div class="row"><input id="c-new" aria-label="Título del capítulo nuevo" placeholder="Añadir un capítulo" style="flex:1 1 200px"><button class="line small" data-a="addchap">Añadir</button><button class="u" data-a="saychap">Hablar</button></div>`)},
 chapter(){
  const c=chap(route.id);if(!c)return V.chapters();const es=told(c).sort(byYear);
  return page('chapters',`<p class="soft">${esc([span(c),mems(es.length)].filter(Boolean).join(', '))}</p><h1 tabindex="-1">${esc(c.title)}</h1><div class="row" style="margin:1.2rem 0"><button class="main" data-a="startchap" data-id="${esc(c.id)}">${es.length?'Añadir a este capítulo':'Empezar este capítulo'}</button><button class="u" data-a="nav" data-v="chapters">Capítulos</button></div>${es.length?list(es):''}<details><summary class="u">Cambiar los años</summary>${when2(c)}</details>`)},
@@ -1508,10 +1705,10 @@ save(){
  return page('save',`<h1 tabindex="-1">Guardar y abrir</h1>
  ${p?`<div class="box rise"><h2>${esc(p.T.person.name||'Esta historia')}: ${plural(p.T.chapters.length,'capítulo')}, ${mems(p.T.events.length)}, ${plural(p.blobs.size,'grabación')}</h2>${empty?'':'<p><b>Añadir</b> conserva tu historia y le suma esta. Si un recuerdo está en las dos, se queda la versión más reciente.</p><p><b>Sustituir</b> cambia toda tu historia por la del archivo.</p>'}<div class="row">${empty?'<button class="main" data-a="apply" data-m="replace">Abrir esta historia</button>':'<button class="main" data-a="apply" data-m="add">Añadir a mi historia</button><button class="line" data-a="apply" data-m="replace">Sustituir mi historia</button>'}<button class="u" data-a="cancel">Cancelar</button></div></div>`:''}
  <p style="margin:1rem 0">Tu historia se guarda sola en este navegador. El archivo es tu copia de seguridad, por si pierdes este navegador o dispositivo.</p><p class="soft">${empty?'':cfg.dirty?'Hay cambios desde tu último archivo.':'Tu último archivo está al día.'}</p>
- <label class="check"><input type="checkbox" id="x-audio" checked>Incluir las grabaciones de mi voz (${clipsOf(es).length})</label><label class="check"><input type="checkbox" id="x-private" checked>Incluir los recuerdos marcados “Solo para mí” (${es.filter(e=>e.private).length})</label>
+ ${clipsOf(es).length?`<label class="check"><input type="checkbox" id="x-audio" checked>Incluir las grabaciones de mi voz (${clipsOf(es).length})</label>`:''}<label class="check"><input type="checkbox" id="x-private" checked>Incluir los recuerdos marcados “Solo para mí” (${es.filter(e=>e.private).length})</label>
  <p style="margin:.6rem 0 2rem"><button class="main" data-a="download" ${empty?'disabled':''}>Guardar en un archivo</button></p>
  <h2>Abrir un archivo</h2><label for="x-file">Elige un archivo de MyStory (.json)</label><input type="file" id="x-file" accept=".json,application/json">
- ${S.trash.length?`<h2 style="margin-top:2rem">Borrados hace poco</h2><ul class="list">${S.trash.map(e=>`<li class="row sp"><span>${esc(label(e))}</span><button class="u" data-a="untrash" data-id="${esc(e.id)}">Recuperar</button></li>`).join('')}</ul>`:''}`)},
+ ${asides.length?`<h2 style="margin-top:2rem">Historias apartadas</h2><ul class="list">${asides.map((x,i)=>`<li class="row sp"><span>${esc(x.S.person.name||x.S.chapters[0]?.title||'Tu historia anterior')}, ${mems(x.S.events.filter(e=>!isEmpty(e)).length)}</span><button class="u" data-a="unaside" data-n="${i}">Recuperar</button></li>`).join('')}</ul>`:''}${S.trash.length?`<h2 style="margin-top:2rem">Borrados hace poco</h2><ul class="list">${S.trash.map(e=>`<li class="row sp"><span>${esc(label(e))}</span><button class="u" data-a="untrash" data-id="${esc(e.id)}">Recuperar</button></li>`).join('')}</ul>`:''}`)},
 settings:()=>page('settings',`<h1 tabindex="-1">Ajustes</h1>
  <div class="row" style="margin-top:.8rem">${screenBtns('line small')}</div>
  <label class="check" style="margin-top:1rem"><input type="checkbox" id="s-read" data-s="read" ${cfg.read?'checked':''}>Leer cada pregunta en voz alta</label>
@@ -1519,7 +1716,7 @@ settings:()=>page('settings',`<h1 tabindex="-1">Ajustes</h1>
  <label for="s-lang">Idioma / Language</label><select id="s-lang">${Object.entries(LANGS).map(([k,t])=>`<option value="${k}" ${k===LANG?'selected':''}>${t}</option>`).join('')}</select>
  <label for="s-size">Tamaño del texto</label><select id="s-size" data-s="size">${[['n','Grande'],['l','Más grande'],['xl','El más grande']].map(([k,t])=>`<option value="${k}" ${cfg.size===k?'selected':''}>${t}</option>`).join('')}</select>
  <label for="s-mode">Claro u oscuro</label><select id="s-mode" data-s="mode">${[['','Como en mi dispositivo'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<option value="${k}" ${cfg.mode===k?'selected':''}>${t}</option>`).join('')}</select>
- <label class="check" style="margin-top:1rem"><input type="checkbox" id="s-keep" data-s="keep" ${cfg.keep?'checked':''}>${oneMic&&SR?'Ofrecerme grabar también mi voz':'Conservar las grabaciones de mi voz'}</label>${oneMic&&SR?'<p class="soft">Un teléfono permite escribir tus palabras o grabar tu voz, pero no las dos cosas a la vez. Por eso MyStory primero escribe tus palabras, y puedes grabar tu voz aparte.</p>':''}
+ ${SR?`<label class="check"><input type="checkbox" id="s-free" data-s="free" ${cfg.free?'checked':''}>Escuchar sin tocar nada después de cada pregunta</label>`:''}<label class="check"><input type="checkbox" id="s-bear" data-s="bear" ${cfg.bear?'checked':''}>Mostrar el oso</label>
  <label class="check"><input type="checkbox" id="s-spell" data-s="spell" ${cfg.spell?'checked':''}>Sugerir correcciones de ortografía al escribir con teclado</label>
  <label for="s-name">Tu nombre</label><input id="s-name" data-p="name" value="${esc(S.person.name)}"><label for="s-birth">Año en que naciste</label><input id="s-birth" data-p="birth" inputmode="numeric" maxlength="4" value="${S.person.birth||''}">
  <h2 style="margin:2rem 0 .5rem">Pulir tus palabras</h2>
@@ -1625,7 +1822,7 @@ const sub=(a,b)=>{let i=0;for(const c of b)if(c===a[i])i++;return i===a.length};
 function fixes(w){const l=w.toLowerCase(),max=l.length<5?1:2,c=[];for(const[x,r]of dict){if(Math.abs(x.length-l.length)>max)continue;const d=dist(l,x,max);if(d<=max)c.push([d*3+r*.55+(x[0]===l[0]?0:2)-(sub(l,x)?2.2:0)-(d<9&&[...l].sort().join('')===[...x].sort().join('')?1.5:0),x])}return c.sort((a,b)=>a[0]-b[0]).slice(0,3).map(x=>x[1])}
 let spT=0;
 function spell(){clearTimeout(spT);const t=$('#ans');if(!t||!cfg.spell||!laptop||rec)return;spT=setTimeout(async()=>{if(LANG!=='es')await loadDict();const el=$('#spell'),a=$('#ans');if(LANG!=='es'&&!dict||!el||!a||rec)return;const v=a.value,cur=document.activeElement===a?a.selectionStart:-1;let hit=null,maybe=[],f;
-  for(const m of v.matchAll(LANG==='es'?/\p{L}{3,}/gu:/[A-Za-z][A-Za-z'’]*[A-Za-z]/g)){const s=m.index,e=s+m[0].length;if(cur===e&&e===v.length)continue;const start=!s||/[.!?\n]\s*[¿¡“"]?$/.test(v.slice(0,s));if(/^\p{Lu}/u.test(m[0])&&!start||/\p{Lu}/u.test(m[0].slice(1)))continue;if(LANG==='es'){if(!cfg.words.includes(m[0].toLowerCase()))maybe.push(m)}else if(!known(m[0])){hit=m;break}}
+  for(const m of v.matchAll(LANG==='es'?/\p{L}{3,}/gu:/[A-Za-z][A-Za-z'’]*[A-Za-z]/g)){const s=m.index,e=s+m[0].length;if(cur===e&&e===v.length)continue;if(/^\p{Lu}/u.test(m[0])||/\p{Lu}/u.test(m[0].slice(1)))continue;if(LANG==='es'){if(!cfg.words.includes(m[0].toLowerCase()))maybe.push(m)}else if(!known(m[0])){hit=m;break}}
   if(maybe.length){let x;try{x=await esBad(maybe.map(m=>m[0]))}catch{return}if(!el.isConnected||a.value!==v)return;if(x){hit=maybe[x[0]];f=x[1]}}
   if(!hit){el.textContent='';return}f||=fixes(hit[0]);const cap=/^\p{Lu}/u.test(hit[0]);
   el.innerHTML=`<span class="soft">“${esc(hit[0])}”: ¿querías decir</span>${f.map(x=>`<button class="line small" data-a="fix" data-w="${esc(hit[0])}" data-i="${hit.index}" data-x="${esc(cap?x[0].toUpperCase()+x.slice(1):x)}">${esc(x)}</button>`).join('')||'<span>otra cosa?</span>'}<button class="u" data-a="okword" data-w="${esc(hit[0])}">Está bien</button>`;if(document.documentElement.scrollHeight>innerHeight){$('#app').classList.add('still');drawQ()}},500)}
@@ -1654,20 +1851,21 @@ function slide(dir,draw){
 let booted=false;
 function render(stay){
  if(route.v==='event'&&!ev(route.id))route={v:'home'};
- const app=$('#app');app.className=stay?'still':'';app.innerHTML=(V[route.v]||V.home)();app.classList.toggle('typing',!!$('#ans')&&!rec);app.classList.toggle('recording',!!rec);
+ const app=$('#app');app.className=stay?'still':'';app.innerHTML=(V[route.v]||V.home)();app.classList.toggle('typing',!!$('#ans')&&!rec&&(typing||!$('#ans').classList.contains('empty')));app.classList.toggle('recording',!!rec);
  document.querySelectorAll('audio[data-clip]').forEach(async a=>{const b=await get('audio',a.dataset.clip);if(b)a.src=URL.createObjectURL(b);else a.replaceWith('Grabación no encontrada')});
  if(route.v==='settings'&&!framed)nanoReady().then(s=>{const p=$('#nano');if(!p)return;p.textContent=s==='available'?'Gemini está listo en este dispositivo.':s==='unavailable'?'Gemini no puede funcionar en este dispositivo o navegador.':'Gemini puede funcionar en este dispositivo tras una única descarga de varios gigabytes.';$('#nanoget').hidden=!['downloadable','downloading'].includes(s)});
  drawLand();drawQ();
  const r=$('#reader');if(r&&speaking)r.textContent='Parar la lectura';
- if(stay){if($('#ans'))spell();return}
- scrollTo(0,0);$('#app h1')?.focus({preventScroll:true});if(cfg.read&&booted&&r&&!rec)speak(r.dataset.q);if(typing)$('#ans')?.focus({preventScroll:true});spell()}
+ if(stay){const t=$('#ans');if(t){if(rec)t.scrollTop=t.scrollHeight;spell()}return}
+ scrollTo(0,0);$('#app h1')?.focus({preventScroll:true});if(booted&&r&&!rec){const c=current();if(cfg.free&&SR&&!typing&&c&&c.e!==tryE&&!c.e.a[c.k].text.trim())autoListen(r.dataset.q);else if(cfg.read)speak(r.dataset.q)}if(typing)$('#ans')?.focus({preventScroll:true});spell()}
 async function go(r){
- hush();compare=null;if(r.v!=='chapters')editing=false;if(r.v!=='save')pending=null;const was=route.v;route=r;
+ turn++;tip=null;hush();compare=null;if(r.v!=='chapters')editing=false;if(r.v!=='save')pending=null;const was=route.v;route=r;
  const keep=r.v==='event'?r.id:null;S.events=S.events.filter(e=>!isEmpty(e)||e.id===keep);
  const a=tabAt(was),b=tabAt(r.v);slide(a<0||b<0||was===r.v?0:Math.sign(b-a),()=>render());put('kv','route',r);await save()}
 const year4=v=>{const n=parseInt(v,10);return n>=1800&&n<=thisYear()?n:null};
 function addChapter(t){t=t.trim();if(!t){$('#c-new')?.focus();return}if(S.chapters.some(c=>c.title.toLowerCase()===t.toLowerCase())){toast('Ya tienes ese capítulo.');return}const c={id:uid(),title:t.slice(0,120)};S.chapters.push(c);if(route.v==='home')pick=c.id;save();render(true);$('#c-new')?.focus();$('#say').textContent='Añadido: '+t}
-const setNext=()=>{const n=$('#next'),c=current();if(!n||!c)return;const has=c.e.a[c.k].text.trim()||c.e.a[c.k].audio.length;if(route.v==='event'&&plain(c.e))n.dataset.a=has?'step':'done';n.textContent=has?(route.v==='interview'&&S.interview.i===QS.length-1?'Terminar':'Siguiente'):'Saltar';n.classList.toggle('go',!!has)};
+let tipT=0;
+const setNext=()=>{const n=$('#next'),c=current();clearTimeout(tipT);tipT=setTimeout(()=>{tip=null;guide()},1200);if(!n||!c)return;const has=c.e.a[c.k].text.trim()||c.e.a[c.k].audio.length;if(route.v==='event'&&plain(c.e))n.dataset.a=has?'step':'done';n.textContent=has?(route.v==='interview'&&S.interview.i===QS.length-1?'Terminar':'Siguiente'):'Saltar';n.classList.toggle('go',!!has)};
 
 const A={
  lang:d=>setLang(d.l),
@@ -1693,10 +1891,10 @@ const A={
  move(d){const i=S.chapters.findIndex(c=>c.id===d.id),j=i+ +d.n;if(S.chapters[j])S.chapters.splice(j,0,S.chapters.splice(i,1)[0]);save();render(true)},
  delchap(d){const i=S.chapters.findIndex(c=>c.id===d.id);if(i<0)return;const c=S.chapters[i],had=S.events.filter(e=>e.chapterId===c.id);S.chapters.splice(i,1);had.forEach(e=>e.chapterId=null);save();render(true);toast(`He quitado “${c.title}”.${had.length?' Sus recuerdos se conservan.':''}`,()=>{S.chapters.splice(i,0,c);had.forEach(e=>e.chapterId=c.id);save();render(true)})},
  inext(){const q=QS[S.interview.i],e=S.events.find(x=>x.q===q.id);
-  if(S.interview.i===0&&$('#c-new')?.value.trim())addChapter($('#c-new').value);
+  if(q.id==='q1'&&$('#c-new')?.value.trim())addChapter($('#c-new').value);
   if(q.dated&&route.sub!=='when'&&e&&hasText(e))return go({v:'interview',sub:'when'});
   if(S.interview.i>=QS.length-1)return A.finish();S.interview.i++;return go({v:'interview'})},
- finish(){S.interview.done=true;if(!S.met&&!S.person.name&&!S.person.birth)return go({v:'you'});const c=suggest();pick=c?.id||null;return go(c?(c.from?{v:'home'}:{v:'when',id:c.id,first:true}):{v:'home'})},
+ finish(){S.interview.done=true;if(!S.met&&!S.person.birth)return go({v:'you'});const c=suggest();pick=c?.id||null;return go(c?(c.from?{v:'home'}:{v:'when',id:c.id,first:true}):{v:'home'})},
  iback(){if(route.sub)return go({v:'interview'});S.interview.i=Math.max(0,S.interview.i-1);return go({v:'interview'})},
  async pause(){await go({v:'home'});if(cfg.dirty)toast('Todo está guardado en este navegador. ¿Quieres también una copia?',()=>go({v:'save'}),'Guardar copia');else toast('Todo está guardado. Sigue cuando quieras.')},
  pick:d=>choose(d.id),turn(d){const c=S.chapters[S.chapters.indexOf(chosen())+ +d.n];if(c)choose(c.id)},
@@ -1712,8 +1910,12 @@ const A={
  delev(d){const e=ev(d.id),f=route.from||{v:'home'};S.events=S.events.filter(x=>x!==e);if(!isEmpty(e))S.trash=[e,...S.trash].slice(0,20);go(f);toast('Recuerdo borrado.',()=>A.untrash(d))},
  untrash(d){const e=S.trash.find(x=>x.id===d.id);if(!e)return;S.trash=S.trash.filter(x=>x!==e);if(!chap(e.chapterId))e.chapterId=null;S.events.push(e);save();render(true)},
  delclip(d){const{e,k}=current(),a=e.a[k],i=a.audio.findIndex(c=>c.id===d.id),c=a.audio[i];a.audio.splice(i,1);touch(e);render(true);toast('Grabación borrada.',()=>{a.audio.splice(i,0,c);touch(e);render(true)})},
- type(){typing=true;hush();render(true);$('#ans')?.focus()},
- async rec(){if(!rec){typing=false;await startRec()}},async voice(){if(!rec)await startRec(true)},
+ async rec(){typing=false;await startRec()},async again(){typing=false;await startRec({fresh:true})},
+ more(){},
+ trynext(){if(!tryE.a.describe.text.trim())return A.free({});return go({v:'try',said:true})},tryback(){tryE.a.describe.text='';return go({v:'try'})},
+ free(d){const n=$('#p-name')?.value.trim();if(n)S.person.name=n.slice(0,100);cfg.free=!!d.x;cfg.tried=true;saveCfg();return go({v:'interview'})},
+ async overyes(){const old=S;if(S.events.some(e=>!isEmpty(e))||S.chapters.length||S.person.name){asides=[{at:Date.now(),S:JSON.parse(JSON.stringify(S))},...asides].slice(0,5);await put('kv','asides',asides)}S=blank();pick=null;tryE.a.describe.text='';cfg.tried=false;saveCfg();await go({v:'try'});toast('Empezamos de nuevo. Tu historia anterior está apartada.',()=>{S=old;asides=asides.slice(1);put('kv','asides',asides);cfg.tried=true;saveCfg();go({v:'home'})})},
+ async unaside(d){const x=asides[+d.n];if(!x)return;const now=JSON.parse(JSON.stringify(S));asides=asides.filter(y=>y!==x);if(now.events.some(e=>!isEmpty(e))||now.chapters.length)asides=[{at:Date.now(),S:now},...asides].slice(0,5);await put('kv','asides',asides);S={...blank(),...x.S};pick=null;await go({v:'home'});toast('Tu historia anterior ha vuelto.')},
  async tidy(d,b){const c=current();b.disabled=true;b.textContent='Puliendo…';const src=c.e.a[c.k].text,r=await tidy(src),n=current();if(!n||n.e!==c.e||n.k!==c.k)return;if(r.text===src){render(true);toast('No hay nada que pulir. Ya se lee bien.');return}compare=r;render(true)},
  keepmine(){compare=null;render(true)},
  usetidy(){const{e,k}=current(),a=e.a[k];a.original??=a.text;a.text=compare.text;compare=null;touch(e);render(true)},
@@ -1723,9 +1925,12 @@ const A={
  download,apply:d=>applyFile(d.m),cancel(){pending=null;render(true)},
  async nanoget(d,b){b.disabled=true;try{const s=await LanguageModel.create({...nanoOpt,monitor(m){m.addEventListener('downloadprogress',e=>{b.textContent='Descargando '+Math.round(e.loaded*100)+'%'})}});s.destroy?.();render(true)}catch{toast('La descarga no terminó. La limpieza sencilla sigue funcionando.');render(true)}}};
 let busy=false;
-document.addEventListener('click',async x=>{const b=x.target.closest('[data-a]');if(!b||b.disabled||busy)return;const d={...b.dataset};busy=true;
- try{if(rec?.on){await stopRec();if(d.a==='rec'||d.a==='tidy'){render(true);return}}await A[d.a]?.(d,b)}catch(e){console.error(e);toast('Algo ha fallado. Tu historia sigue guardada.')}finally{busy=false}});
-document.addEventListener('keydown',e=>{if(e.key==='Enter'&&e.target.id==='c-new'){e.preventDefault();addChapter(e.target.value)}});
+document.addEventListener('click',async x=>{const b=x.target.closest('[data-a]');if(!b||b.disabled)return;const d={...b.dataset};turn++;
+ if(rec){if(d.a==='more'){const R=rec;R.asking='';if(R.hold)return;render(true);wait(R);return}finish(d.a!=='rec');if(d.a==='rec')return}
+ if(busy)return;busy=true;
+ try{await A[d.a]?.(d,b)}catch(e){console.error(e);toast('Algo ha fallado. Tu historia sigue guardada.')}finally{busy=false}});
+document.addEventListener('focusin',e=>{if(e.target.id==='ans'&&!rec)turn++});
+document.addEventListener('keydown',e=>{if(e.key==='Escape'&&rec)return finish();if(e.key==='Enter'&&e.target.id==='c-new'){e.preventDefault();addChapter(e.target.value)}});
 document.addEventListener('input',x=>{const t=x.target,d=t.dataset;
  if(t.id==='ans'){const c=current();if(c&&!rec){c.e.a[c.k].text=t.value;touch(c.e);setNext();growMeadow(t.value);const b=$('#tidyb');if(b)b.hidden=!t.value.trim();spell()}}
  else if(d.f){const e=route.v==='event'?ev(route.id):qEvent(QS[S.interview.i]);e[d.f]=d.f==='private'?t.checked:/^year/.test(d.f)?year4(t.value):d.f==='chapterId'?t.value||null:t.value;touch(e)}
@@ -1744,7 +1949,7 @@ async function openFile(f,fresh){let p;try{p=readFile(JSON.parse(await f.text())
 /* Browsers only allow their own wording on the leaving prompt, so ours appears if the person stays. */
 addEventListener('beforeunload',e=>{if(!cfg.dirty||framed||moving)return;if(saveT)save();e.preventDefault();e.returnValue='';setTimeout(()=>toast('Tu historia está guardada en este navegador. ¿Quieres llevarte una copia?',()=>go({v:'save'}),'Guardar copia'),400)});
 
-(async()=>{const[s,c,r]=await Promise.all([get('kv','story'),get('kv','cfg'),get('kv','route')]);if(s){S={...blank(),...s};S.events.forEach(ownPrompt)}if(c)cfg={...cfg,...c};look();lastJ=JSON.stringify([S.person,S.chapters,S.events.filter(e=>!isEmpty(e))]);if(r&&s)route=r;const begun=s&&(S.chapters.length||S.events.length);if(route.v==='lang')route={v:'welcome'};if(route.v==='welcome'&&begun)route={v:'home'};if(!picked&&!begun)route={v:'lang'};render();booted=true;
+(async()=>{const[s,c,r]=await Promise.all([get('kv','story'),get('kv','cfg'),get('kv','route'),get('kv','asides').then(x=>{asides=x||[]})]);if(s){S={...blank(),...s};S.interview=inOrder(S.interview);S.events.forEach(ownPrompt)}if(c)cfg={...cfg,...c};look();lastJ=JSON.stringify([S.person,S.chapters,S.events.filter(e=>!isEmpty(e))]);if(r&&s)route=r;const begun=s&&(S.chapters.length||S.events.length);if(route.v==='try')route={v:'try'};if(route.v==='lang')route={v:'welcome'};if(route.v==='welcome'&&begun)route={v:'home'};if(!picked&&!begun)route={v:'lang'};render();booted=true;
  try{if(!framed)navigator.storage?.persist?.()}catch{}document.fonts?.ready.then(()=>{if(route.v==='home')drawLand()})})();
 }};
 (()=>{let l=(location.hash.match(/^#(en|es)$/)||[])[1];
