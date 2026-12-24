@@ -4,6 +4,8 @@ Tell your life story, one question at a time. By voice or typing, in chapters, y
 
 **Open it:** https://jonotrewin.github.io/MyStory/
 
+In English and Spanish. The first screen asks which. To share a link that opens in one language, add `#es` or `#en` to the address.
+
 ## Privacy
 
 Stories and recordings stay in the browser on the person's own device. There is no account and no server. Two features can use the internet:
@@ -22,4 +24,4 @@ There is no build step. Edit, commit to `main`, and GitHub Pages updates the sit
 
 ## Credits
 
-Question structure adapted from Dan P. McAdams' Life Story Interview (Northwestern University), in our own wording. PDF: jsPDF. Fonts: Albert Sans, Source Serif 4. Spelling list: SCOWL, via `wordlist-english`. Licences are in `licences/`.
+Question structure adapted from Dan P. McAdams' Life Story Interview (Northwestern University), in our own wording. PDF: jsPDF. Fonts: Albert Sans, Source Serif 4. English spelling list: SCOWL, via `wordlist-english`. Spanish spelling: the LibreOffice dictionary by Santiago Bosio and contributors (used under MPL-1.1), checked with `nspell`. Licences are in `licences/`.
