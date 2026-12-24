@@ -79,7 +79,7 @@ fieldset{border:0;padding:0;margin:.55rem 0 0}legend{padding:0;color:var(--soft)
 .q{flex:1;display:flex;flex-direction:column;width:100%;max-width:960px;margin:0 auto;padding-block:.4rem}
 .qh{flex:1 1 auto;display:flex;flex-direction:column;justify-content:center;gap:.7rem;padding-block:1rem;text-align:center}
 .w{display:inline;animation:word .45s ease-out backwards}@keyframes word{from{opacity:.2}}
-.ans{display:flex;flex-direction:column;align-items:center;gap:.7rem;padding-bottom:.6rem}
+.ans>p{text-align:center}.ans{display:flex;flex-direction:column;align-items:center;gap:.7rem;padding-bottom:.6rem}
 .mic{width:8.2rem;height:8.2rem;border-radius:50%;background:var(--acc);color:var(--on);font-size:1.2rem;font-weight:500;position:relative}
 .mic:hover{color:var(--on);transform:scale(1.03)}
 .mic.on::before,.mic.on::after{content:"";position:absolute;inset:0;border:1px solid var(--acc);border-radius:50%;animation:ring 2.4s ease-out infinite}.mic.on::after{animation-delay:1.2s}
@@ -107,7 +107,7 @@ details{width:100%;max-width:760px}summary{display:flex;align-items:center;list-
 @keyframes rise{from{opacity:0;transform:translateY(14px)}}
 .still .rise,.still .w{animation:none}
 @media(max-width:860px){.maker{display:block}.cover{zoom:.62;margin:0 auto 1.6rem}}
-@media(max-width:720px){.cards p{max-height:19vh}.hero .row{gap:0 .8rem}.top .wide{display:none}.menu{display:block}.years{display:block}.qh,.hero{text-align:left}.hero{align-items:stretch}.hero .main{width:100%}.hero .row{justify-content:space-between;margin-top:.2rem}.hero .line{border:0;padding:0 .3rem;min-height:48px;font-size:1rem;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}.chips{justify-content:flex-start}.mic{width:7.4rem;height:7.4rem}}
+@media(max-width:720px){.saved{left:auto;right:1.6rem;margin-top:5.2rem}.cards p{max-height:19vh}.hero .row{gap:0 .8rem}.top .wide{display:none}.menu{display:block}.years{display:block}.qh,.hero{text-align:left}.hero{align-items:stretch}.hero .main{width:100%}.hero .row{justify-content:space-between;margin-top:.2rem}.hero .line{border:0;padding:0 .3rem;min-height:48px;font-size:1rem;font-weight:400;text-decoration:underline;text-decoration-thickness:1px;text-underline-offset:.35em}.chips{justify-content:flex-start}.mic{width:7.4rem;height:7.4rem}}
 @media(max-width:720px) and (max-height:700px){.hero{gap:.45rem;padding-block:.2rem}h1{font-size:1.8rem}.top{padding-block:.3rem 0}.main{min-height:3.1rem}.mic{width:6.4rem;height:6.4rem}.pager{padding-block:0}.tile span{padding:.3rem}.ans textarea{height:6.4rem}}
 @media(max-height:560px){.qland{display:none}}.typing .qland{height:clamp(0px,calc(100vh - 640px),130px)}
 @media(max-height:600px){.typing .qland{display:none}}
@@ -615,15 +615,6 @@ const perms=framed&&self.claude?.use?self.claude.use('permissions').catch(()=>nu
 const SR=self.SpeechRecognition||self.webkitSpeechRecognition;
 const join=(a,b)=>a&&b?a.replace(/\s+$/,'')+' '+b.trim():a||b.trim();
 function heard(results){const f=[];let live='';for(const r of results){const t=r[0].transcript.trim();if(!t)continue;if(r.isFinal){if(f.length&&t.toLowerCase().startsWith(f.at(-1).toLowerCase()))f[f.length-1]=t;else f.push(t)}else live=join(live,t)}return[f.join(' '),live]}
-function listen(R){
- if(!SR){R.msg='This browser can record you, but cannot write down the words. You can type them later.';return}
- const go=()=>{const s=R.sr=new SR();s.lang=/^en/.test(navigator.language)?navigator.language:'en-GB';s.continuous=true;s.interimResults=true;let fin='';
-  s.onresult=e=>{const[f,l]=heard(e.results);fin=f;R.show(join(R.done,f),l)};
-  s.onerror=e=>{if(!['no-speech','aborted'].includes(e.error)){R.dead=true;R.msg=R.clip?'Your voice is being recorded, but the words could not be written down here.':'Writing down your words is not available here. You can type instead.';R.status()}};
-  s.onend=()=>{R.done=join(R.done,fin);fin='';R.sr=null;if(R.on&&!R.dead&&Date.now()-R.last>250){R.last=Date.now();go()}else R.ended?.()};
-  try{s.start()}catch{R.dead=true}};
- R.last=Date.now();go()}
-let asked=false;
 /* says what actually went wrong, and always offers the phone keyboard's own microphone */
 function micHelp(why,year){
  const phone=matchMedia('(pointer:coarse)').matches,key=year?' You can type the year instead.':phone?' For now, tap the box and use the microphone key on your keyboard.':' You can type instead.';
@@ -633,29 +624,47 @@ function micHelp(why,year){
   :framed?'The microphone is blocked on this page. If you are inside the Claude app, open the page in your phone’s browser and tap Allow.'
   :location.protocol!=='https:'&&!/^(localhost|127\.)/.test(location.hostname)?'Your browser blocks the microphone for a file opened from the device. MyStory needs a web address for this.'
   :'The microphone is switched off for this site. Tap the icon beside the web address, open Permissions, and turn on Microphone.')+key)}
-async function startRec(){
+/* Phones give the microphone to one listener at a time: record and transcribe together, and the transcriber hears silence.
+   So a phone either writes down words (the default) or records the voice. A computer does both at once. */
+const oneMic=/Android|iPhone|iPad|iPod/.test(navigator.userAgent)||(navigator.platform==='MacIntel'&&navigator.maxTouchPoints>1);
+function listen(R){
+ if(!SR){R.msg='This browser can record you, but cannot write down the words. You can type them later.';return}
+ const go=()=>{const s=R.sr=new SR();s.lang=/^en/.test(navigator.language)?navigator.language:'en-GB';s.continuous=true;s.interimResults=true;let fin='',live='',err='';const t=Date.now();
+  s.onresult=e=>{[fin,live]=heard(e.results);if(fin||live){R.got=true;R.quick=0;if(R.msg){R.msg='';R.status()}}R.show(join(R.done,fin),live)};
+  s.onerror=e=>{err=e.error;if(['no-speech','aborted'].includes(err))return;R.dead=true;R.why=err;R.msg='Your voice is being recorded, but the words could not be written down here.';R.status()};
+  s.onend=()=>{R.done=join(R.done,join(fin,live));fin=live='';R.show(R.done,'');R.sr=null;
+   if(!R.on){R.ended?.();return}
+   if(!R.dead){R.quick=Date.now()-t<600?R.quick+1:0;if(R.quick>5){R.dead=true;R.why='network'}else{R.again=setTimeout(()=>{if(R.on)go()},R.quick*200);return}}
+   if(!R.m)failWords(R)};
+  try{s.start()}catch{R.dead=true;R.sr=null;if(!R.m)failWords(R)}};
+ R.quick=0;go();
+ R.hint=setTimeout(()=>{if(R.on&&!R.got&&!R.dead){R.msg=R.m?'No words heard yet, but your voice is being recorded.':'No words heard yet. Try speaking a little closer to the phone.';R.status()}},8000)}
+async function failWords(R){const got=R.got;await stopRec(true);typing=true;render(true);if(got)toast('Listening stopped, but your words so far are saved.');else micHelp(R.why)}
+let asked=false;
+async function startRec(voiceOnly){
  const c=current();if(!c||rec)return;hush();
- let stream=null;
+ const words=!!SR&&!voiceOnly,voice=voiceOnly||!SR||!oneMic;let stream=null;
  if(perms&&!asked){asked=true;const x=await Promise.race([perms,new Promise(r=>setTimeout(r,1500,null))]);try{await x?.request(['microphone','speech'])}catch{}}
- try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(x){typing=true;render(true);micHelp(x?.name);return}
- const a=c.e.a[c.k],base=a.text,R=rec={on:true,done:'',dead:false,msg:'',t0:Date.now(),stream,e:c.e,a,clip:null,last:0};
+ if(voice)try{stream=await navigator.mediaDevices.getUserMedia({audio:true})}catch(x){typing=true;render(true);micHelp(x?.name);return}
+ const a=c.e.a[c.k],base=a.text,R=rec={on:true,done:'',dead:false,msg:'',why:'',got:false,t0:Date.now(),stream,e:c.e,a,clip:null,words};
  R.show=(f,l)=>{a.text=join(base,f);const b=$('#ans');if(b){b.value=join(a.text,l);b.scrollTop=b.scrollHeight}growMeadow(join(a.text,l));touch(c.e)};
  R.status=()=>{const x=$('#recmsg');if(x)x.textContent=R.msg};
- if(cfg.keep&&self.MediaRecorder)try{
+ if(stream&&(cfg.keep||voiceOnly)&&self.MediaRecorder)try{
   const type=['audio/webm;codecs=opus','audio/mp4','audio/ogg'].find(t=>MediaRecorder.isTypeSupported(t));
   const m=R.m=new MediaRecorder(stream,{...(type&&{mimeType:type}),audioBitsPerSecond:32000}),parts=[];const clip={id:uid(),secs:0};
   m.ondataavailable=e=>{if(!e.data.size)return;parts.push(e.data);clip.secs=Math.round((Date.now()-R.t0)/1000);if(!R.clip){R.clip=clip;a.audio.push(clip);touch(c.e)}R.put=put('audio',clip.id,new Blob(parts,{type:m.mimeType||'audio/webm'}))};
   m.start(3000)}catch{R.m=null}
- listen(R);render(true);
+ render(true);if(words)listen(R);R.status();
  R.tick=setInterval(()=>{const x=$('#rectime'),s=Math.floor((Date.now()-R.t0)/1000);if(x)x.textContent=Math.floor(s/60)+':'+String(s%60).padStart(2,'0')},500)}
-async function stopRec(){
- const R=rec;if(!R||!R.on)return;R.on=false;clearInterval(R.tick);
+async function stopRec(quiet){
+ const R=rec;if(!R||!R.on)return;R.on=false;clearInterval(R.tick);clearTimeout(R.hint);clearTimeout(R.again);
  const waits=[];
  if(R.m&&R.m.state!=='inactive')waits.push(new Promise(ok=>{R.m.onstop=ok;R.m.stop()}));
- if(R.sr)waits.push(new Promise(ok=>{R.ended=ok;setTimeout(ok,1500);try{R.sr.stop()}catch{ok()}}));
- await Promise.all(waits);await R.put;R.stream.getTracks().forEach(t=>t.stop());rec=null;
- R.a.original=null;touch(R.e);await save();
- if(R.dead||!SR)toast(R.clip?'Your recording is saved. The words could not be written down, so you can type them if you like.':'Nothing was written down. You can type instead.')}
+ if(R.sr)waits.push(new Promise(ok=>{R.ended=ok;setTimeout(ok,2500);try{R.sr.stop()}catch{ok()}}));
+ await Promise.all(waits);await R.put;R.stream?.getTracks().forEach(t=>t.stop());rec=null;
+ if(R.words)R.a.original=null;touch(R.e);await save();if(quiet)return;
+ if(R.words&&!R.got)toast(R.clip?'Your recording is saved. The words could not be written down, so you can type them if you like.':'I did not catch any words. Please try again, or type instead.');
+ else if(!R.words)toast(R.clip?'Your recording is saved.':'Nothing was recorded. Please try again.')}
 function sayInto(input,btn){
  if(!SR){toast('This browser cannot write down speech. Please type instead.');return}
  hush();const s=new SR();s.lang='en-GB';const was=btn.textContent;btn.textContent='Listening…';
@@ -766,13 +775,14 @@ const page=(v,h)=>top_(v)+`<div class="pad"><div class="wrap">${h}</div></div>`;
 const spoken=q=>q.split(' ').map((w,i)=>`<span class="w" style="animation-delay:${(.15+i*.26/cfg.rate).toFixed(2)}s">${esc(w)}</span>`).join(' ');
 const reader=q=>`<button class="u" id="reader" data-a="read" data-q="${esc(q)}">Read it to me</button>`;
 const clips=(a,edit)=>a.audio.map((c,i)=>`<div class="clip"><span>Recording${a.audio.length>1?' '+(i+1):''}, ${Math.floor(c.secs/60)}:${String(c.secs%60).padStart(2,'0')}</span><audio controls data-clip="${esc(c.id)}"></audio>${edit?`<button class="u" data-a="delclip" data-id="${esc(c.id)}">Delete</button>`:''}</div>`).join('');
+const voiceBtn=t=>oneMic&&SR&&cfg.keep?`<button class="u" data-a="voice">${t}</button>`:'';
 function box(e,k){
  const a=e.a[k],on=rec?.on,has=a.text.trim();
  if(compare)return`<p class="soft">Tidied by ${esc(compare.by)}. Your original is always kept.</p><div class="cards rise"><div><h3>Your words</h3><p>${esc(a.text)}</p><button class="line small" data-a="keepmine">Keep my words</button></div><div><h3>Tidied</h3><p>${esc(compare.text)}</p><button class="main small" data-a="usetidy">Use this version</button></div></div>`;
- if(on)return`<button class="mic on" data-a="rec">Stop</button><p>Listening <span id="rectime">0:00</span>. Pauses are fine.</p><p id="recmsg" class="soft">${esc(rec.msg)}</p><textarea id="ans" readonly aria-label="Your words so far">${esc(a.text)}</textarea>`;
+ if(on)return`<button class="mic on" data-a="rec">Stop</button><p>${rec.words?'Listening':'Recording your voice'} <span id="rectime">0:00</span>. Pauses are fine.</p><p id="recmsg" class="soft">${esc(rec.msg)}</p>${rec.words?`<textarea id="ans" readonly aria-label="Your words so far">${esc(a.text)}</textarea>`:''}`;
  const rec_=a.audio.length?`<details><summary class="u">${a.audio.length===1?'1 recording':a.audio.length+' recordings'}</summary>${clips(a,true)}</details>`:'';
- if(!has&&!typing)return`<button class="mic" data-a="rec">Speak</button><button class="u" data-a="type">Type instead</button>${rec_}`;
- return`<textarea id="ans" aria-label="Your answer" spellcheck="true" lang="en" autocapitalize="sentences" placeholder="Start anywhere you like">${esc(a.text)}</textarea><div class="row spell" id="spell" role="status"></div><div class="row"><button class="main small" data-a="rec">${has?'Speak some more':'Speak instead'}</button><button class="u" id="tidyb" data-a="tidy" ${has?'':'hidden'}>Tidy up my words</button>${a.original!=null?'<button class="u" data-a="restore">Bring back my original</button>':''}</div>${rec_}`}
+ if(!has&&!typing)return`<button class="mic" data-a="rec">Speak</button><div class="row" style="justify-content:center"><button class="u" data-a="type">Type instead</button>${voiceBtn('Just record my voice')}</div>${rec_}`;
+ return`<textarea id="ans" aria-label="Your answer" spellcheck="true" lang="en" autocapitalize="sentences" placeholder="Start anywhere you like">${esc(a.text)}</textarea><div class="row spell" id="spell" role="status"></div><div class="row"><button class="main small" data-a="rec">${has?'Speak some more':'Speak instead'}</button>${voiceBtn(a.audio.length?'Record more of my voice':'Record my voice too')}<button class="u" id="tidyb" data-a="tidy" ${has?'':'hidden'}>Tidy up my words</button>${a.original!=null?'<button class="u" data-a="restore">Bring back my original</button>':''}</div>${rec_}`}
 const qscreen=(o)=>`<div class="pad"><div class="row sp" style="min-height:3.4rem"><span class="soft">${o.top}</span><span class="saved soft" id="saved"></span>${reader(o.q)}</div><div class="bar"><i style="width:${o.pct}%"></i></div></div>
  <div class="q pad"><div class="qh"><h1 tabindex="-1">${spoken(o.q)}</h1>${o.note?`<p class="soft rise d1">${o.note}</p>`:''}</div><div class="ans">${o.body}</div></div>
  ${o.land===false?'':`<div class="qland" data-id="${esc(o.land)}" data-n="${o.n||0}"></div>`}<div class="foot pad"><div class="row sp">${o.foot}</div></div>`;
@@ -852,7 +862,7 @@ settings:()=>page('settings',`<h1 tabindex="-1">Settings</h1>
  <label for="s-rate">Reading speed</label><div class="row"><input type="range" id="s-rate" data-s="rate" min="0.6" max="1.3" step="0.05" value="${cfg.rate}" style="flex:1 1 200px"><button class="u" data-a="try">Try it</button></div>
  <label for="s-size">Text size</label><select id="s-size" data-s="size">${[['n','Large'],['l','Larger'],['xl','Largest']].map(([k,t])=>`<option value="${k}" ${cfg.size===k?'selected':''}>${t}</option>`).join('')}</select>
  <label for="s-mode">Light or dark</label><select id="s-mode" data-s="mode">${[['','Same as my device'],['light','Light'],['dark','Dark']].map(([k,t])=>`<option value="${k}" ${cfg.mode===k?'selected':''}>${t}</option>`).join('')}</select>
- <label class="check" style="margin-top:1rem"><input type="checkbox" id="s-keep" data-s="keep" ${cfg.keep?'checked':''}>Keep recordings of my voice</label>
+ <label class="check" style="margin-top:1rem"><input type="checkbox" id="s-keep" data-s="keep" ${cfg.keep?'checked':''}>${oneMic&&SR?'Offer to record my voice as well':'Keep recordings of my voice'}</label>${oneMic&&SR?'<p class="soft">Phones let an app write down your words or record your voice, but not both at once. So MyStory writes your words first, and you can record your voice separately.</p>':''}
  <label class="check"><input type="checkbox" id="s-spell" data-s="spell" ${cfg.spell?'checked':''}>Suggest spellings on a computer</label>
  <label for="s-name">Your name</label><input id="s-name" data-p="name" value="${esc(S.person.name)}"><label for="s-birth">Year you were born</label><input id="s-birth" data-p="birth" inputmode="numeric" maxlength="4" value="${S.person.birth||''}">
  <h2 style="margin:2rem 0 .5rem">Tidying up your words</h2>
@@ -1037,7 +1047,7 @@ const A={
  untrash(d){const e=S.trash.find(x=>x.id===d.id);if(!e)return;S.trash=S.trash.filter(x=>x!==e);if(!chap(e.chapterId))e.chapterId=null;S.events.push(e);save();render(true)},
  delclip(d){const{e,k}=current(),a=e.a[k],i=a.audio.findIndex(c=>c.id===d.id),c=a.audio[i];a.audio.splice(i,1);touch(e);render(true);toast('Recording deleted.',()=>{a.audio.splice(i,0,c);touch(e);render(true)})},
  type(){typing=true;hush();render(true);$('#ans')?.focus()},
- async rec(){if(!rec){typing=false;await startRec()}},
+ async rec(){if(!rec){typing=false;await startRec()}},async voice(){if(!rec)await startRec(true)},
  async tidy(d,b){const c=current();b.disabled=true;b.textContent='Tidying…';const src=c.e.a[c.k].text,r=await tidy(src),n=current();if(!n||n.e!==c.e||n.k!==c.k)return;if(r.text===src){render(true);toast('Nothing to tidy. It reads well already.');return}compare=r;render(true)},
  keepmine(){compare=null;render(true)},
  usetidy(){const{e,k}=current(),a=e.a[k];a.original??=a.text;a.text=compare.text;compare=null;touch(e);render(true)},
