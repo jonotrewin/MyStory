@@ -6,13 +6,13 @@
 <meta name="claude:search" content="MyStory is a guided life story and memoir app. A person answers twelve questions by voice or typing, then fills in the chapters and years of their life. Each chapter is a stretch of fine-line hills where flowers grow as the story is told. Minimal white or dark design with large text. Saves to a JSON file. Also: autobiography writer, oral history recorder.">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="description" content="Tell your life story, one question at a time. Free, private, and saved on your own device.">
-<meta name="theme-color" content="#ffffff" media="(prefers-color-scheme:light)"><meta name="theme-color" content="#0d0f17" media="(prefers-color-scheme:dark)">
+<meta name="theme-color" content="#ffffff">
 <meta name="apple-mobile-web-app-title" content="MyStory">
 <link rel="manifest" href="manifest.webmanifest"><link rel="icon" href="icon-192.png"><link rel="apple-touch-icon" href="icon-180.png">
 <style>@font-face{font-family:'Albert Sans';font-weight:300;font-display:swap;src:url(fonts/albert-sans-300.woff2) format('woff2')}@font-face{font-family:'Albert Sans';font-weight:400;font-display:swap;src:url(fonts/albert-sans-400.woff2) format('woff2')}@font-face{font-family:'Albert Sans';font-weight:500;font-display:swap;src:url(fonts/albert-sans-500.woff2) format('woff2')}@font-face{font-family:'Albert Sans';font-weight:600;font-display:swap;src:url(fonts/albert-sans-600.woff2) format('woff2')}</style>
 <style>
-:root{color-scheme:light dark;--bg:light-dark(#fff,#0d0f17);--ink:light-dark(#14161f,#f1f2f7);--soft:light-dark(#5b6072,#a5aabd);--hair:light-dark(#e3e5ec,#262a38);--branch:light-dark(#a4a9ba,#535a70);--edge:light-dark(#8b90a3,#6c738b);--acc:light-dark(#2440b8,#a3b5ff);--on:light-dark(#fff,#0d0f17)}
-:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+:root{color-scheme:light;--bg:light-dark(#fff,#0d0f17);--ink:light-dark(#14161f,#f1f2f7);--soft:light-dark(#5b6072,#a5aabd);--hair:light-dark(#e3e5ec,#262a38);--branch:light-dark(#a4a9ba,#535a70);--edge:light-dark(#8b90a3,#6c738b);--acc:light-dark(#2440b8,#a3b5ff);--on:light-dark(#fff,#0d0f17)}
+:root[data-mode=auto]{color-scheme:light dark}:root[data-mode=auto][data-theme=light]{color-scheme:light}:root[data-mode=auto][data-theme=dark]{color-scheme:dark}
 :root[data-mode=light]{color-scheme:light!important}:root[data-mode=dark]{color-scheme:dark!important}
 *{box-sizing:border-box;min-width:0}
 html,body{height:100%}html{font-size:112.5%}html[data-size=l]{font-size:128%}html[data-size=xl]{font-size:146%}
@@ -614,7 +614,7 @@ const get=async(s,k)=>{if(mem[s].has(k))return mem[s].get(k);try{return await io
 const blank=()=>({person:{name:'',birth:null},chapters:[],events:[],interview:{i:0,done:false,v:2},trash:[]});
 const answer=()=>({text:'',original:null,audio:[]});
 const newEvent=o=>({id:uid(),q:null,prompt:null,title:'',chapterId:null,year:null,yearEnd:null,when:'',private:false,a:Object.fromEntries(STEPS.map(s=>[s.k,answer()])),created:new Date().toISOString(),updated:new Date().toISOString(),...o});
-let S=blank(),route={v:'welcome'},cfg={size:'n',mode:'',free:false,bear:true,read:true,spell:true,words:[],dirty:false,rate:.95,us:false,key:'',model:'gemini-3.5-flash-lite'};
+let S=blank(),route={v:'welcome'},cfg={size:'n',mode:'light',free:false,bear:true,read:true,spell:true,words:[],dirty:false,rate:.95,us:false,key:'',model:'gemini-3.5-flash-lite'};
 let pending=null,compare=null,editing=false,rec=null,undoFn=null,saveT=0;
 const hasText=e=>STEPS.some(s=>e.a[s.k].text.trim()||e.a[s.k].audio.length);
 const isEmpty=e=>!hasText(e)&&!e.title.trim();
@@ -622,7 +622,7 @@ let lastJ='';
 const save=async()=>{clearTimeout(saveT);saveT=0;const j=JSON.stringify([S.person,S.chapters,S.events.filter(e=>!isEmpty(e))]);if(lastJ&&j!==lastJ&&!cfg.dirty){cfg.dirty=true;put('kv','cfg',{...cfg})}const changed=j!==lastJ;lastJ=j;await put('kv','story',JSON.parse(JSON.stringify(S)));const m=document.querySelector('#saved');if(m&&changed&&durable){m.textContent='Saved';m.classList.add('on');setTimeout(()=>m.classList.remove('on'),1600)}};
 const soon=()=>{clearTimeout(saveT);saveT=setTimeout(save,350)};
 const saveCfg=()=>{put('kv','cfg',{...cfg});look()};
-const look=()=>{const d=document.documentElement.dataset;d.size=cfg.size;if(cfg.mode)d.mode=cfg.mode;else delete d.mode};
+const look=()=>{const d=document.documentElement.dataset;d.size=cfg.size;d.mode=cfg.mode;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=isDark()?'#0d0f17':'#ffffff'};
 addEventListener('pagehide',()=>{if(saveT)save()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)save()});
 
 const ev=id=>S.events.find(e=>e.id===id),chap=id=>S.chapters.find(c=>c.id===id);
@@ -999,7 +999,7 @@ settings:()=>page('settings',`<h1 tabindex="-1">Settings</h1>
  <label for="s-rate">Reading speed</label><div class="row"><input type="range" id="s-rate" data-s="rate" min="0.6" max="1.3" step="0.05" value="${cfg.rate}" style="flex:1 1 200px"><button class="u" data-a="try">Try it</button></div>
  <label for="s-lang">Language / Idioma</label><select id="s-lang">${Object.entries(LANGS).map(([k,t])=>`<option value="${k}" ${k===LANG?'selected':''}>${t}</option>`).join('')}</select>
  <label for="s-size">Text size</label><select id="s-size" data-s="size">${[['n','Large'],['l','Larger'],['xl','Largest']].map(([k,t])=>`<option value="${k}" ${cfg.size===k?'selected':''}>${t}</option>`).join('')}</select>
- <label for="s-mode">Light or dark</label><select id="s-mode" data-s="mode">${[['','Same as my device'],['light','Light'],['dark','Dark']].map(([k,t])=>`<option value="${k}" ${cfg.mode===k?'selected':''}>${t}</option>`).join('')}</select>
+ <label for="s-mode">Light or dark</label><select id="s-mode" data-s="mode">${[['light','Light'],['dark','Dark'],['auto','Same as my device']].map(([k,t])=>`<option value="${k}" ${cfg.mode===k?'selected':''}>${t}</option>`).join('')}</select>
  ${SR?`<label class="check"><input type="checkbox" id="s-free" data-s="free" ${cfg.free?'checked':''}>Listen by yourself after each question</label>`:''}<label class="check"><input type="checkbox" id="s-bear" data-s="bear" ${cfg.bear?'checked':''}>Show the bear</label>
  <label class="check"><input type="checkbox" id="s-spell" data-s="spell" ${cfg.spell?'checked':''}>Suggest spellings on a computer</label>
  <label for="s-name">Your name</label><input id="s-name" data-p="name" value="${esc(S.person.name)}"><label for="s-birth">Year you were born</label><input id="s-birth" data-p="birth" inputmode="numeric" maxlength="4" value="${S.person.birth||''}">
@@ -1233,7 +1233,7 @@ async function openFile(f,fresh){let p;try{p=readFile(JSON.parse(await f.text())
 /* Browsers only allow their own wording on the leaving prompt, so ours appears if the person stays. */
 addEventListener('beforeunload',e=>{if(!cfg.dirty||framed||moving)return;if(saveT)save();e.preventDefault();e.returnValue='';setTimeout(()=>toast('Your story is saved in this browser. Take a copy with you?',()=>go({v:'save'}),'Save a copy'),400)});
 
-(async()=>{const[s,c,r]=await Promise.all([get('kv','story'),get('kv','cfg'),get('kv','route'),get('kv','asides').then(x=>{asides=x||[]})]);if(s){S={...blank(),...s};S.interview=inOrder(S.interview);S.events.forEach(ownPrompt)}if(c)cfg={...cfg,...c};look();lastJ=JSON.stringify([S.person,S.chapters,S.events.filter(e=>!isEmpty(e))]);if(r&&s)route=r;const begun=s&&(S.chapters.length||S.events.length);if(route.v==='try')route={v:'try'};if(route.v==='lang')route={v:'welcome'};if(route.v==='welcome'&&begun)route={v:'home'};if(!picked&&!begun)route={v:'lang'};render();booted=true;
+(async()=>{const[s,c,r]=await Promise.all([get('kv','story'),get('kv','cfg'),get('kv','route'),get('kv','asides').then(x=>{asides=x||[]})]);if(s){S={...blank(),...s};S.interview=inOrder(S.interview);S.events.forEach(ownPrompt)}if(c)cfg={...cfg,...c};cfg.mode||='light';look();lastJ=JSON.stringify([S.person,S.chapters,S.events.filter(e=>!isEmpty(e))]);if(r&&s)route=r;const begun=s&&(S.chapters.length||S.events.length);if(route.v==='try')route={v:'try'};if(route.v==='lang')route={v:'welcome'};if(route.v==='welcome'&&begun)route={v:'home'};if(!picked&&!begun)route={v:'lang'};render();booted=true;
  try{if(!framed)navigator.storage?.persist?.()}catch{}document.fonts?.ready.then(()=>{if(route.v==='home')drawLand()})})();
 },es(picked){
 const LANG='es';
@@ -1330,7 +1330,7 @@ const get=async(s,k)=>{if(mem[s].has(k))return mem[s].get(k);try{return await io
 const blank=()=>({person:{name:'',birth:null},chapters:[],events:[],interview:{i:0,done:false,v:2},trash:[]});
 const answer=()=>({text:'',original:null,audio:[]});
 const newEvent=o=>({id:uid(),q:null,prompt:null,title:'',chapterId:null,year:null,yearEnd:null,when:'',private:false,a:Object.fromEntries(STEPS.map(s=>[s.k,answer()])),created:new Date().toISOString(),updated:new Date().toISOString(),...o});
-let S=blank(),route={v:'welcome'},cfg={size:'n',mode:'',free:false,bear:true,read:true,spell:true,words:[],dirty:false,rate:.95,us:false,key:'',model:'gemini-3.5-flash-lite'};
+let S=blank(),route={v:'welcome'},cfg={size:'n',mode:'light',free:false,bear:true,read:true,spell:true,words:[],dirty:false,rate:.95,us:false,key:'',model:'gemini-3.5-flash-lite'};
 let pending=null,compare=null,editing=false,rec=null,undoFn=null,saveT=0;
 const hasText=e=>STEPS.some(s=>e.a[s.k].text.trim()||e.a[s.k].audio.length);
 const isEmpty=e=>!hasText(e)&&!e.title.trim();
@@ -1338,7 +1338,7 @@ let lastJ='';
 const save=async()=>{clearTimeout(saveT);saveT=0;const j=JSON.stringify([S.person,S.chapters,S.events.filter(e=>!isEmpty(e))]);if(lastJ&&j!==lastJ&&!cfg.dirty){cfg.dirty=true;put('kv','cfg',{...cfg})}const changed=j!==lastJ;lastJ=j;await put('kv','story',JSON.parse(JSON.stringify(S)));const m=document.querySelector('#saved');if(m&&changed&&durable){m.textContent='Guardado';m.classList.add('on');setTimeout(()=>m.classList.remove('on'),1600)}};
 const soon=()=>{clearTimeout(saveT);saveT=setTimeout(save,350)};
 const saveCfg=()=>{put('kv','cfg',{...cfg});look()};
-const look=()=>{const d=document.documentElement.dataset;d.size=cfg.size;if(cfg.mode)d.mode=cfg.mode;else delete d.mode};
+const look=()=>{const d=document.documentElement.dataset;d.size=cfg.size;d.mode=cfg.mode;const m=document.querySelector('meta[name=theme-color]');if(m)m.content=isDark()?'#0d0f17':'#ffffff'};
 addEventListener('pagehide',()=>{if(saveT)save()});document.addEventListener('visibilitychange',()=>{if(document.hidden&&saveT)save()});
 
 const ev=id=>S.events.find(e=>e.id===id),chap=id=>S.chapters.find(c=>c.id===id);
@@ -1715,7 +1715,7 @@ settings:()=>page('settings',`<h1 tabindex="-1">Ajustes</h1>
  <label for="s-rate">Velocidad de lectura</label><div class="row"><input type="range" id="s-rate" data-s="rate" min="0.6" max="1.3" step="0.05" value="${cfg.rate}" style="flex:1 1 200px"><button class="u" data-a="try">Probar</button></div>
  <label for="s-lang">Idioma / Language</label><select id="s-lang">${Object.entries(LANGS).map(([k,t])=>`<option value="${k}" ${k===LANG?'selected':''}>${t}</option>`).join('')}</select>
  <label for="s-size">Tamaño del texto</label><select id="s-size" data-s="size">${[['n','Grande'],['l','Más grande'],['xl','El más grande']].map(([k,t])=>`<option value="${k}" ${cfg.size===k?'selected':''}>${t}</option>`).join('')}</select>
- <label for="s-mode">Claro u oscuro</label><select id="s-mode" data-s="mode">${[['','Como en mi dispositivo'],['light','Claro'],['dark','Oscuro']].map(([k,t])=>`<option value="${k}" ${cfg.mode===k?'selected':''}>${t}</option>`).join('')}</select>
+ <label for="s-mode">Claro u oscuro</label><select id="s-mode" data-s="mode">${[['light','Claro'],['dark','Oscuro'],['auto','Como en mi dispositivo']].map(([k,t])=>`<option value="${k}" ${cfg.mode===k?'selected':''}>${t}</option>`).join('')}</select>
  ${SR?`<label class="check"><input type="checkbox" id="s-free" data-s="free" ${cfg.free?'checked':''}>Escuchar sin tocar nada después de cada pregunta</label>`:''}<label class="check"><input type="checkbox" id="s-bear" data-s="bear" ${cfg.bear?'checked':''}>Mostrar el oso</label>
  <label class="check"><input type="checkbox" id="s-spell" data-s="spell" ${cfg.spell?'checked':''}>Sugerir correcciones de ortografía al escribir con teclado</label>
  <label for="s-name">Tu nombre</label><input id="s-name" data-p="name" value="${esc(S.person.name)}"><label for="s-birth">Año en que naciste</label><input id="s-birth" data-p="birth" inputmode="numeric" maxlength="4" value="${S.person.birth||''}">
@@ -1949,7 +1949,7 @@ async function openFile(f,fresh){let p;try{p=readFile(JSON.parse(await f.text())
 /* Browsers only allow their own wording on the leaving prompt, so ours appears if the person stays. */
 addEventListener('beforeunload',e=>{if(!cfg.dirty||framed||moving)return;if(saveT)save();e.preventDefault();e.returnValue='';setTimeout(()=>toast('Tu historia está guardada en este navegador. ¿Quieres llevarte una copia?',()=>go({v:'save'}),'Guardar copia'),400)});
 
-(async()=>{const[s,c,r]=await Promise.all([get('kv','story'),get('kv','cfg'),get('kv','route'),get('kv','asides').then(x=>{asides=x||[]})]);if(s){S={...blank(),...s};S.interview=inOrder(S.interview);S.events.forEach(ownPrompt)}if(c)cfg={...cfg,...c};look();lastJ=JSON.stringify([S.person,S.chapters,S.events.filter(e=>!isEmpty(e))]);if(r&&s)route=r;const begun=s&&(S.chapters.length||S.events.length);if(route.v==='try')route={v:'try'};if(route.v==='lang')route={v:'welcome'};if(route.v==='welcome'&&begun)route={v:'home'};if(!picked&&!begun)route={v:'lang'};render();booted=true;
+(async()=>{const[s,c,r]=await Promise.all([get('kv','story'),get('kv','cfg'),get('kv','route'),get('kv','asides').then(x=>{asides=x||[]})]);if(s){S={...blank(),...s};S.interview=inOrder(S.interview);S.events.forEach(ownPrompt)}if(c)cfg={...cfg,...c};cfg.mode||='light';look();lastJ=JSON.stringify([S.person,S.chapters,S.events.filter(e=>!isEmpty(e))]);if(r&&s)route=r;const begun=s&&(S.chapters.length||S.events.length);if(route.v==='try')route={v:'try'};if(route.v==='lang')route={v:'welcome'};if(route.v==='welcome'&&begun)route={v:'home'};if(!picked&&!begun)route={v:'lang'};render();booted=true;
  try{if(!framed)navigator.storage?.persist?.()}catch{}document.fonts?.ready.then(()=>{if(route.v==='home')drawLand()})})();
 }};
 (()=>{let l=(location.hash.match(/^#(en|es)$/)||[])[1];
